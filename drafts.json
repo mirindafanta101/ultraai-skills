@@ -1,0 +1,19 @@
+{
+ "format": 1,
+ "drafts": [
+  {
+   "id": "night-timer-edge-test",
+   "version": "1.0.0",
+   "nameTh": "night-timer-edge-test",
+   "nameEn": "night-timer-edge-test",
+   "descTh": "สร้างคลิปการ์ตูนระทึกแนวตั้ง 9:16 ภาษาไทยแบบจับเวลา — กลางคืนในเมือง กล่องเลขแดงนับถอยหลังไม่หยุด การ์ดกฎ มือถือแจ้งเตือน แผนที่จุดแดง ซับทองและแดง พร้อมเสียงพากย์ เอฟเฟกต์ ดนตรี จาก story.json เป็น MP4 ในคำสั่งเดียว. Use when the user wants a Thai countdown, rules, mystery or suspense cartoon short in this night-city look, or a new episode of one.",
+   "descEn": "สร้างคลิปการ์ตูนระทึกแนวตั้ง 9:16 ภาษาไทยแบบจับเวลา — กลางคืนในเมือง กล่องเลขแดงนับถอยหลังไม่หยุด การ์ดกฎ มือถือแจ้งเตือน แผนที่จุดแดง ซับทองและแดง พร้อมเสียงพากย์ เอฟเฟกต์ ดนตรี จาก story.json เป็น MP4 ในคำสั่งเดียว. Use when the user wants a Thai countdown, rules, mystery or suspense cartoon short in this night-city look, or a new episode of one.",
+   "aspects": [
+    "9:16"
+   ],
+   "at": "2026-12-24T05:29:46.512Z",
+   "note": "",
+   "demo": null
+  }
+ ]
+}
