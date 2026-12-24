@@ -13,7 +13,10 @@
    ],
    "at": "2026-12-24T05:29:46.512Z",
    "note": "",
-   "demo": null
+   "demo": {
+    "tag": "night-timer-edge-test-v1.0.0",
+    "releaseId": 495670430
+   }
   }
  ]
 }
