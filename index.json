@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "skills": [
+  {
+   "id": "cutout-drama",
+   "version": "1.0.0",
+   "nameTh": "หุ่นตัดกระดาษเส้นหนา",
+   "nameEn": "Thick-line Paper Puppets",
+   "descTh": "หุ่นตัดชิ้นเส้นหนาบนฉากวาดโทนมืด ขยับปากตามเสียง ป้ายสถานที่และเวลามุมจอ ตัดภาพเร็ว กล้องดันเข้าช้าๆ",
+   "descEn": "Thick-lined cut-out puppets on dark painted places; lip sync, a place and time card, fast cuts and slow pushes.",
+   "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+   ],
+   "demo": {
+    "tag": "cutout-drama-v1.0.0",
+    "mp4": "demo.mp4",
+    "thumb": "thumb.jpg"
+   },
+   "publishedAt": "2026-12-24T05:27:12.873Z",
+   "history": []
+  },
+  {
+   "id": "folk-ghost-tale",
+   "version": "1.0.0",
+   "nameTh": "หน้ากลมขาว แขนเส้น",
+   "nameEn": "White Round Faces",
+   "descTh": "ตัวละครหน้าขาวกลมแขนเส้น ลายเส้นนุ่ม ภาพละลายเข้าหากัน กระดาษและตัวเลขวงปากกาแดง กล่องนับมุมจอ",
+   "descEn": "White round-faced people with line arms, soft lines, dissolves, papers and numbers circled in red pen, a corner counter.",
+   "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+   ],
+   "demo": {
+    "tag": "folk-ghost-tale-v1.0.0",
+    "mp4": "demo.mp4",
+    "thumb": "thumb.jpg"
+   },
+   "publishedAt": "2026-12-24T05:27:12.875Z",
+   "history": []
+  },
+  {
+   "id": "night-timer",
+   "version": "1.0.0",
+   "nameTh": "กราฟิกโทนมืด ตัวเลขแดง",
+   "nameEn": "Dark Graphic, Red Digits",
+   "descTh": "ภาพโทนมืดตัดเส้นคม กล่องเลขแดงนับถอยหลัง การ์ดข้อความ หน้าจอมือถือ ซับทองและแดง",
+   "descEn": "Dark, sharp-edged graphics with a red digital counter, text cards, phone screens and gold and red subtitles.",
+   "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+   ],
+   "demo": {
+    "tag": "night-timer-v1.0.0",
+    "mp4": "demo.mp4",
+    "thumb": "thumb.jpg"
+   },
+   "publishedAt": "2026-12-24T05:27:12.875Z",
+   "history": []
+  },
+  {
+   "id": "stick-diorama",
+   "version": "1.0.0",
+   "nameTh": "หุ่นหัวกลมในห้องจำลอง",
+   "nameEn": "Stick Figures in a Diorama",
+   "descTh": "หุ่นหัวกลมแขนขาก้านเส้นหนาในห้องสามมิติ เลนส์เบลอ ตัดภาพแบบสะบัด ไอคอนเด้ง ซับตัวหนาทีละวลี",
+   "descEn": "Round-headed stick figures in a 3D diorama room, lens blur, whip cuts, popping icons and bold phrase subtitles.",
+   "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+   ],
+   "demo": {
+    "tag": "stick-diorama-v1.0.0",
+    "mp4": "demo.mp4",
+    "thumb": "thumb.jpg"
+   },
+   "publishedAt": "2026-12-24T05:27:12.877Z",
+   "history": []
+  }
+ ]
+}
