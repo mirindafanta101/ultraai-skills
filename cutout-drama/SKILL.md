@@ -54,7 +54,7 @@ Rendering takes about 3 s per second of video on a 6-core laptop. Run anything o
 }
 ```
 
-- **Time**: a shot lasts as long as its voices. Set `dur` to cut early; the voice and subtitle carry on over the next shot, whose own lines wait for it. `at`/`until` on a line pin it to a fixed window and stretch the voice to fit.
+- **Time**: a shot lasts as long as its voices plus `tail`. `dur` only makes it longer: a voice is never cut to fit a shot, so shorten the text when a shot must be short. `at` places a line in its shot (after the line before it has ended); `until` may speed the voice up a little (at most 1.25x).
 - **Memory**: position, pose, face and expression carry over per character per set. `"nam": {}` keeps her as she was. Write `pose` again to reset it.
 - **Space**: `cam`, `x`, `y`, `rings`, `sparkles` are *set* coordinates, the same 1280×720 world in every aspect (sets paint x -40..1320). Feet stand at y 545–590; an adult head is 250–300 above the feet. `cam: [zoom, cx, cy]` puts set point (cx, cy) at the frame centre; labels, insets, names are *screen* pixels of the frame below, and their sizes grow with U.
 
