@@ -3,9 +3,9 @@
  "skills": [
   {
    "id": "cutout-drama",
-   "version": "1.0.0",
-   "nameTh": "หุ่นตัดกระดาษเส้นหนา",
-   "nameEn": "Thick-line Paper Puppets",
+   "version": "1.0.1",
+   "nameTh": "หุ่นตัดกระดาษ",
+   "nameEn": "Paper Puppets",
    "descTh": "หุ่นตัดชิ้นเส้นหนาบนฉากวาดโทนมืด ขยับปากตามเสียง ป้ายสถานที่และเวลามุมจอ ตัดภาพเร็ว กล้องดันเข้าช้าๆ",
    "descEn": "Thick-lined cut-out puppets on dark painted places; lip sync, a place and time card, fast cuts and slow pushes.",
    "aspects": [
@@ -19,8 +19,15 @@
     "mp4": "demo.mp4",
     "thumb": "thumb.jpg"
    },
-   "publishedAt": "2026-12-24T05:27:12.873Z",
-   "history": []
+   "publishedAt": "2026-12-25T02:01:34.300Z",
+   "history": [
+    {
+     "version": "1.0.0",
+     "commit": "028a7adf59c8081550365ecaf4116cccc0856b1d",
+     "tag": "cutout-drama-v1.0.0",
+     "at": "2026-12-24T05:27:12.873Z"
+    }
+   ]
   },
   {
    "id": "folk-ghost-tale",

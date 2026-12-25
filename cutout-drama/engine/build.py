@@ -73,9 +73,12 @@ def line_voice(ln, cast, nar):
     if who and who not in cast: raise SystemExit(f"line '{ln['text']}': unknown character '{who}'")
     return {**(cast[who].get("voice", {}) if who else nar.get("voice", {})), **ln.get("voice", {})}
 
-def trim(x, th=.012):
+def trim(x, th=.004):
+    """Takes away the silence around a voice, never sound: a soft last syllable (down to -48 dB) and 60 ms after it stay."""
     k = np.flatnonzero(np.abs(x) > th)
-    return x[max(0, k[0] - 480): k[-1] + 1400] if len(k) else x
+    if not len(k): return x
+    x = x[max(0, k[0] - 480): k[-1] + 2880].copy(); n = min(480, len(x)); x[-n:] *= np.linspace(1, 0, n)
+    return x
 
 def lip(x):
     h = SR // FPS; n = math.ceil(len(x) / h); r = np.array([np.sqrt(np.mean(x[i*h:(i+1)*h] ** 2) + 1e-12) for i in range(n)])
@@ -141,15 +144,18 @@ def main():
         sh["cast"] = new; cur = max(t + sh.get("lead", .12), lines[-1]["t0"] + lines[-1]["len"] + .12 if lines else 0)
         for ln in sh.get("lines", []):
             who = ln.get("who"); v = line_voice(ln, cast, nar)
-            f = tts_key(ln.get("say", ln["text"]), v); a = v.get("fx"); x = trim(ffdec(f, a)); start = t + ln["at"] if "at" in ln else cur
+            f = tts_key(ln.get("say", ln["text"]), v); a = v.get("fx"); x = trim(ffdec(f, a)); start = max(t + ln["at"], lines[-1]["t0"] + lines[-1]["len"] + .06 if lines else 0) if "at" in ln else cur  # never over the line before
             if "until" in ln:  # fit the voice to a fixed window
-                r = min(1.6, max(.72, len(x) / SR / (t + ln["until"] - start - .06)))
+                r = min(1.25, max(.72, len(x) / SR / max(.05, t + ln["until"] - start - .06)))  # a little faster at most: the shot waits for the voice
                 if abs(r - 1) > .02: x = trim(ffdec(f, (a + "," if a else "") + f"atempo={r:.4f}"))
                 ln["_r"] = round(r, 2)
             x = x / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-9) * .16 * v.get("gain", 1); d = len(x) / SR
             lines.append({"who": who, "text": ln["text"], "t0": round(start, 4), "len": d, "s0": round(start - .04, 3), "until": t + ln["until"] if "until" in ln else None, "lip": lip(x) if who and not ln.get("thought") else None, "thought": bool(ln.get("thought")), "_x": x})
             print(f"  {start:6.2f}s {d:4.2f}s x{ln.get('_r', 1)} {who or '-'}: {ln['text']}"); cur = start + d + ln.get("gap", .16)
-        sh["dur"] = sh["dur"] if "dur" in sh else round(max(cur - t + sh.get("tail", .1), sh.get("min", 1.)), 3)
+        # a shot is never shorter than its voices: a fixed "dur" is the least it lasts
+        need = max([l["t0"] + l["len"] for l in lines[len(lines) - len(sh.get("lines", [])):]] + [t]) - t + max(.1, sh.get("tail", .1)) if sh.get("lines") else 0
+        if "dur" in sh and sh["dur"] < need: print(f"  shot {si+1}: dur {sh['dur']} -> {need:.2f}, as long as its voices")
+        sh["dur"] = round(max(sh["dur"], need), 3) if "dur" in sh else round(max(cur - t + sh.get("tail", .1), sh.get("min", 1.)), 3)
         for l in sh.get("labels", []) + sh.get("insets", []) + sh.get("names", []):
             l.setdefault("at", .4)
             if l["at"] >= 0 and l.get("sfx", "pop"): fx.append((t + l["at"], l.get("sfx", "pop"), .3))
@@ -158,8 +164,10 @@ def main():
             if "to" in k: fx += [(t + k["at"] + j * .32, "step", .25) for j in range(int(k.get("dur", 1) / .32))]
         shots.append(sh); t = round(t + sh["dur"], 4)
     for a, b in zip(lines, lines[1:] + [None]):  # subtitles hold until the next line, but not through long gaps
-        e = a["until"] or a["t0"] + a["len"] + .35; a["s1"] = round(min(e, b["s0"]) if b else min(e, t), 3)
+        e = max(a["until"] or 0, a["t0"] + a["len"] + (.1 if a["until"] else .35)); a["s1"] = round(min(e, b["s0"]) if b else min(e, t), 3)
         if b and b["s0"] - a["s1"] < .3: a["s1"] = b["s0"]
+    late = [l["text"] for l in lines if l["t0"] + l["len"] > t + .001]
+    if late: raise SystemExit(f"the clip ends before a voice does: {late[0][:60]}")
     n = int(t * SR); vo = np.zeros(n); se = np.zeros(n)
     def put(buf, at, x, g=1.): i = max(0, int(at * SR)); e = min(n, i + len(x)); buf[i:e] += x[:max(0, e - i)] * g
     for l in lines: put(vo, l["t0"], l.pop("_x"))
