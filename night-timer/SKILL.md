@@ -50,7 +50,7 @@ Rendering takes about 3 s per second of video on a 6-core laptop; use the backgr
 }
 ```
 
-- **Time**: a shot lasts as long as its voices plus `tail`. `dur` cuts early and lets the voice run on over the next shot. `at`/`until` on a line pin it to a window and stretch the voice to fit.
+- **Time**: a shot lasts as long as its voices plus `tail`. `dur` only makes it longer: a voice is never cut to fit a shot, so shorten the text when a shot must be short. `at` places a line in its shot (after the line before it has ended); `until` may speed the voice up a little (at most 1.25x).
 - **Memory**: `scene`, `hud` and each person's pose, face, expression and place carry over (people per scene, or per `place` name if given). `"id": {}` keeps someone as they were; only listed people are drawn. Write `pose` again to reset it.
 - **Subtitle**: `*word*` = gold, `~word~` = red. One or two marks per line. `say` gives another reading for the voice.
 - **SFX** `["name", time, volume]`: tick buzz alarm skid paper bite coin cheer cricket bell knock pop ding whoosh boom hit sparkle step keys ghost.
