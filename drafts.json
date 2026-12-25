@@ -1,4 +1,22 @@
 {
  "format": 1,
- "drafts": []
+ "drafts": [
+  {
+   "id": "cutout-drama",
+   "version": "1.0.3",
+   "nameTh": "หุ่นตัดกระดาษ",
+   "nameEn": "Paper Puppets",
+   "descTh": "หุ่นตัดชิ้นเส้นหนาบนฉากวาดโทนมืด ขยับปากตามเสียง ป้ายสถานที่และเวลามุมจอ ตัดภาพเร็ว กล้องดันเข้าช้าๆ",
+   "descEn": "Thick-lined cut-out puppets on dark painted places; lip sync, a place and time card, fast cuts and slow pushes.",
+   "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+   ],
+   "at": "2026-12-25T15:28:09.849Z",
+   "note": "Makes its temporary folder when it is missing",
+   "demo": null
+  }
+ ]
 }
