@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; VE = Path(os.environ.get("CUTOUT_VENV") or HERE / ".venv"); PY = VE / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 NODE = os.environ.get("ULTRAAI_NODE") or "node"
 TILE = {"16:9": (480, 270, 4), "9:16": (270, 480, 6), "1:1": (360, 360, 5), "4:5": (288, 360, 5)}
+THINGS = "CHECK THE THINGS in sheet.png, shot by shot, against continuity.md: what was given, taken or moved is gone from where it was"
 def run(*a, **k): return subprocess.run([str(x) for x in a], check=True, **k)
 def sheet(files, out, aspect="16:9"):
     n = len(files); tw, th, cols = TILE.get(aspect, TILE["16:9"]); a = [v for f in files for v in ("-i", f)]
@@ -50,7 +51,7 @@ def make(src, out, save):
     for old in st.glob("f*.png"): old.unlink()
     fr = [int((s["t0"] + s["dur"] * .8) * fps) for s in b["shots"]]; stills = lambda: [st / f"f{f:05}.png" for f in fr]
     still = lambda: run(NODE, HERE / "engine/render.mjs", out / "build.json", st, "--frames", ",".join(map(str, fr)))
-    if "--preview" in sys.argv: still(); sheet(stills(), out / "sheet.png", asp); save(ok=True, sheet=str(out / "sheet.png"), subtitles=str(out / "subtitles.srt"), duration=b["duration"]); print("LOOK AT", out / "sheet.png"); return
+    if "--preview" in sys.argv: still(); sheet(stills(), out / "sheet.png", asp); save(ok=True, sheet=str(out / "sheet.png"), subtitles=str(out / "subtitles.srt"), duration=b["duration"]); print("LOOK AT", out / "sheet.png"); print(THINGS); return
     mp4 = out / "final.mp4"; run(NODE, HERE / "engine/render.mjs", out / "build.json", mp4, "--audio", out / "mix.wav", "--jobs", max(1, min(3, (os.cpu_count() or 2) // 2)))
     for f, p in zip(fr, stills()): run("ffmpeg", "-v", "error", "-y", "-ss", f / fps, "-i", mp4, "-frames:v", "1", p)
     sheet(stills(), out / "sheet.png", asp)
@@ -67,8 +68,11 @@ def make(src, out, save):
     for l in b["lines"]:
         if len(re.sub("[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]", "", l["text"])) > 42: bad.append(f"subtitle too long for one row: {l['text']}")
         if l["who"] and not l["thought"] and l["lip"] and max(l["lip"]) < .3: bad.append(f"mouth hardly moves: {l['text']}")
+    for l in b["lines"]:
+        s = next(s for s in reversed(b["shots"]) if l["t0"] >= s["t0"] - 1e-6)
+        if l["s0"] < s["t0"] - .001 or l["s1"] > s["t0"] + s["dur"]: bad.append(f"subtitle outside its shot: {l['text']}")
     for x, y in zip(b["lines"], b["lines"][1:]):
         if x["t0"] + x["len"] > y["t0"] + .05: bad.append(f"voices overlap at {y['t0']:.1f}s: {y['text']}")
-    print(f"{mp4}\n{float(v['duration']):.1f}s {v['width']}x{v['height']} {lu[-1] if lu else '?'} LUFS\nQA: " + ("PASS" if not bad else "FAIL\n - " + "\n - ".join(bad)) + f"\nLOOK AT {out / 'sheet.png'}")
+    print(f"{mp4}\n{float(v['duration']):.1f}s {v['width']}x{v['height']} {lu[-1] if lu else '?'} LUFS\nQA: " + ("PASS" if not bad else "FAIL\n - " + "\n - ".join(bad)) + f"\nLOOK AT {out / 'sheet.png'}\n{THINGS}")
     save(ok=not bad, mp4=str(mp4), subtitles=str(out / "subtitles.srt"), sheet=str(out / "sheet.png"), duration=float(v["duration"]), loudness=float(lu[-1]) if lu else None, problems=bad)
 if __name__ == "__main__": main()

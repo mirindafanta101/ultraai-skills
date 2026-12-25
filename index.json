@@ -3,7 +3,7 @@
  "skills": [
   {
    "id": "cutout-drama",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "nameTh": "หุ่นตัดกระดาษ",
    "nameEn": "Paper Puppets",
    "descTh": "หุ่นตัดชิ้นเส้นหนาบนฉากวาดโทนมืด ขยับปากตามเสียง ป้ายสถานที่และเวลามุมจอ ตัดภาพเร็ว กล้องดันเข้าช้าๆ",
@@ -19,8 +19,14 @@
     "mp4": "demo.mp4",
     "thumb": "thumb.jpg"
    },
-   "publishedAt": "2026-12-25T02:01:34.300Z",
+   "publishedAt": "2026-12-25T04:16:18.614Z",
    "history": [
+    {
+     "version": "1.0.1",
+     "commit": "59bff2419440bfb564790a782c5561f29ce81da2",
+     "tag": "cutout-drama-v1.0.0",
+     "at": "2026-12-25T02:01:34.300Z"
+    },
     {
      "version": "1.0.0",
      "commit": "028a7adf59c8081550365ecaf4116cccc0856b1d",

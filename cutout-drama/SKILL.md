@@ -15,12 +15,24 @@ Run it from UltraAI Video Studio: the app gives the voices (`ULTRAAI_TTS`), the 
 2. **Design a new cast and new places for every story.** Never reuse the example characters (น้ำ, ตาชม, ผีเฝ้าบ้าน, the room-309 cast) or copy an existing series. Paint the story's own places (see *New places*); use a ready-made set only when the story needs exactly that kind of place or the user asks for it.
 3. **Write** `episodes/<slug>/story.json` in the project folder, using `examples/new-key.story.json` only as a format sample. Set `"aspect"` to the aspect the app gives (`ULTRAAI_ASPECT`) and write every coordinate for that frame (see *Space*). Never change the aspect yourself.
    Voices: give the narrator and every cast member `"voice": {"sex": "m|f", "age": 30, "persona": "a few words"}`; the app picks and keeps the voice.
-4. **Preview**: `python <this folder>/make.py episodes/<slug>/story.json --preview`, then look at `sheet.png` (one still per shot). Fix heads cut off, labels over faces, characters overlapping, wrong poses.
-5. **Render**: the same command without `--preview`. `--out DIR` changes the output folder; `result.json` holds the outcome; `make.py --check` tests the machine. Look at `sheet.png` again and report the QA lines as printed. QA covers length, sound, black or frozen picture, loudness, subtitle length and overlapping voices. It does not judge acting, voice quality or jokes. You cannot hear the clip, so ask the user to listen.
+4. **Things**: write `episodes/<slug>/continuity.md` next to story.json before the first preview: which things change place in the story and where each one is in every shot (see *Things that change place*).
+5. **Preview**: `python <this folder>/make.py episodes/<slug>/story.json --preview`, then look at `sheet.png` (one still per shot). Fix heads cut off, labels over faces, characters overlapping, wrong poses. Then go through `continuity.md` row by row against the stills and fix every difference before the render.
+6. **Render**: the same command without `--preview`. `--out DIR` changes the output folder; `result.json` holds the outcome; `make.py --check` tests the machine. Look at `sheet.png` again, go through `continuity.md` again (a difference = fix it and render again), and report the QA lines as printed. QA covers length, sound, black or frozen picture, loudness, subtitle length and overlapping voices. It does not judge acting, voice quality or jokes. You cannot hear the clip, so ask the user to listen.
 
 If the app's voice tool fails, the build stops with its message. Finished voices are cached (`CUTOUT_CACHE`); running again only asks for the missing lines.
 
 Rendering takes about 3 s per second of video on a 6-core laptop. Run anything over 45 s of video in the background.
+
+## Things that change place
+
+A thing that is given, taken, sold, eaten, broken or moved is gone from where it was, in every later shot, until the story puts it back. "The last one" is one: never two in a picture, or one in a hand and one still in its old place.
+
+- `continuity.md` has one row per shot: `shot | thing | where it is (place, whose hand, gone) | how many are seen`. Count also what a pose or `hold` puts in a hand.
+- Never paint such a thing inside `back` (it is painted once and stays for good). Give the place a `props` entry, drawn behind the cast, and name it only on the shots where the thing is there (`props` does not carry over):
+  `place({ back(g, A) {…empty stand…}, props: { umbrella(g) {…} } })` and `"props": ["umbrella"]` on the shot.
+- When a thing changes hands in the middle of a shot, start a new shot there, so that no shot shows it in both places.
+- People too: what someone wears or carries stays with them from shot to shot, and time, weather and light agree with the story.
+- In the last answer, say that the things were checked in the finished clip, and name any difference left.
 
 ## Rhythm
 

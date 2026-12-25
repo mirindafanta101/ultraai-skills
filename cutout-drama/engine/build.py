@@ -163,9 +163,11 @@ def main():
         for k in sh.get("keys", []):
             if "to" in k: fx += [(t + k["at"] + j * .32, "step", .25) for j in range(int(k.get("dur", 1) / .32))]
         shots.append(sh); t = round(t + sh["dur"], 4)
-    for a, b in zip(lines, lines[1:] + [None]):  # subtitles hold until the next line, but not through long gaps
-        e = max(a["until"] or 0, a["t0"] + a["len"] + (.1 if a["until"] else .35)); a["s1"] = round(min(e, b["s0"]) if b else min(e, t), 3)
-        if b and b["s0"] - a["s1"] < .3: a["s1"] = b["s0"]
+    for a, b in zip(lines, lines[1:] + [None]):  # a subtitle goes when its line is spoken, and never leaves its own shot
+        sh = next(s for s in reversed(shots) if a["t0"] >= s["t0"] - 1e-6); cut = sh["t0"] + sh["dur"]
+        a["s0"] = round(max(a["s0"], sh["t0"]), 3); e = a["t0"] + a["len"] + .1
+        if b and b["t0"] < cut - 1e-6 and b["s0"] - e < .15: e = b["s0"]  # the next line of the same shot follows at once: no blink between them
+        a["s1"] = round(min(e, cut - .001), 3)
     late = [l["text"] for l in lines if l["t0"] + l["len"] > t + .001]
     if late: raise SystemExit(f"the clip ends before a voice does: {late[0][:60]}")
     n = int(t * SR); vo = np.zeros(n); se = np.zeros(n)
