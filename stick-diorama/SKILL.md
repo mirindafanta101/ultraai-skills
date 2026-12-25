@@ -17,11 +17,22 @@ Without `ULTRAAI_TTS` the build stops: there is no other voice service.
 3. **Frame**: the app has chosen the aspect; never change it. Write `"aspect": "<that aspect>"` into story.json and place everything for that frame (see *Frames*).
 4. **Voices**: give the narrator and each person `voice: {"sex": "m|f", "age": 30, "persona": "a few words"}`; the app picks and keeps the voice.
 5. **Write** `episodes/<slug>/story.json` (and `episodes/<slug>/places/*.js`) in the project folder.
-6. **Preview**: `python <this folder>/make.py episodes/<slug>/story.json --preview`, then look at `sheet.png` (one still per shot, taken at 80 % of the shot). Fix cut-off heads, text over faces, overlapping people, wrong poses.
-7. **Render**: the same command without `--preview`. Look at `sheet.png` again and report the QA lines as printed. QA covers length, sound, black or frozen picture, loudness, subtitle length and overlapping voices, not acting or voice quality. You cannot hear the clip: ask the user to listen.
+6. **Things**: write `episodes/<slug>/continuity.md` next to story.json before the first preview: which things change place in the story and where each one is in every shot (see *Things that change place*).
+7. **Preview**: `python <this folder>/make.py episodes/<slug>/story.json --preview`, then look at `sheet.png` (one still per shot, taken at 80 % of the shot). Fix cut-off heads, text over faces, overlapping people, wrong poses. Then go through `continuity.md` row by row against the stills and fix every difference before the render.
+8. **Render**: the same command without `--preview`. Look at `sheet.png` again, go through `continuity.md` again (a difference = fix it and render again), and report the QA lines as printed. QA covers length, sound, black or frozen picture, loudness, subtitle length and overlapping voices, not acting or voice quality. You cannot hear the clip: ask the user to listen.
 
 Exit code 0 = made, 2 = made with QA problems, 1 = not made (`result.json` "error" says why). `--out DIR` changes the output folder, `--check` tests the machine.
 Rendering takes about 3 s per second of video on a 6-core laptop; use the background for more than 45 s of video.
+
+## Things that change place
+
+A thing that is given, taken, sold, eaten, broken or moved is gone from where it was, in every later shot, until the story puts it back. "The last one" is one: never two in a picture, or one in a hand and one still in its old place.
+
+- `continuity.md` has one row per shot: `shot | thing | where it is (place, whose hand, gone) | how many are seen`. Count also what a pose or `hold` puts in a hand.
+- Never paint such a thing in `paint` for every shot. Name the things that are there on each shot, `"has": ["umbrella"]` (a field of your own; it does not carry over), and draw them only then: `if (sh.has?.includes('umbrella')) {…}` in `paint` or `front`. The ready-made `props` are also per shot: leave them out once the thing is gone.
+- When a thing changes hands in the middle of a shot, start a new shot there, so that no shot shows it in both places.
+- People too: what someone wears or carries stays with them from shot to shot, and time, weather and light agree with the story.
+- In the last answer, say that the things were checked in the finished clip, and name any difference left.
 
 ## Rhythm
 
