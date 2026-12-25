@@ -7,6 +7,7 @@ if (!chrome) throw new Error('Chrome not found: set CHROME=<path>');
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), root = u.startsWith('/ep/') ? epDir : dir, f = path.join(root, u.replace(/^\/ep\//, '/')); if (!path.resolve(f).startsWith(path.resolve(root))) { r.writeHead(403); return r.end(); } fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' }); r.end(b); }); });
 await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port;
 async function browser() {
+  fs.mkdirSync(os.tmpdir(), { recursive: true });
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'pup-')), p = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', ...(process.env.CHROME_ARGS || '').split(' ').filter(Boolean), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const ws = await new Promise((ok, no) => { let s = ''; p.stderr.on('data', d => { s += d; const m = /ws:\/\/\S+/.exec(s); if (m) ok(m[0]); }); p.on('exit', () => no(new Error('chrome exited ' + s))); });
   const base = 'http://' + new URL(ws).host, tab = (await (await fetch(base + '/json')).json()).find(t => t.type === 'page'), W = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => W.onopen = r);

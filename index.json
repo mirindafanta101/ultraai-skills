@@ -123,7 +123,7 @@
   },
   {
    "id": "stick-diorama",
-   "version": "1.0.2",
+   "version": "1.0.3",
    "nameTh": "หุ่นก้าน 3 มิติ",
    "nameEn": "3D Stick Figures",
    "descTh": "หุ่นหัวกลมแขนขาก้านเส้นหนาในห้องสามมิติ เลนส์เบลอ ตัดภาพแบบสะบัด ไอคอนเด้ง ซับตัวหนาทีละวลี",
@@ -139,8 +139,14 @@
     "mp4": "demo.mp4",
     "thumb": "thumb.jpg"
    },
-   "publishedAt": "2026-12-25T04:17:38.742Z",
+   "publishedAt": "2026-12-25T15:29:50.152Z",
    "history": [
+    {
+     "version": "1.0.2",
+     "commit": "a40435192e4c1626d4a23f9e7ec7b477630137d8",
+     "tag": "stick-diorama-v1.0.0",
+     "at": "2026-12-25T04:17:38.742Z"
+    },
     {
      "version": "1.0.1",
      "commit": "05e845464c42cd7eb8fcda4b0dc8bb4bdfc2ba0c",
