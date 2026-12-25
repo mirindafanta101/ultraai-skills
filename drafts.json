@@ -1,4 +1,22 @@
 {
  "format": 1,
- "drafts": []
+ "drafts": [
+  {
+   "id": "folk-ghost-tale",
+   "version": "1.0.2",
+   "nameTh": "หน้ากลมขาว",
+   "nameEn": "White Round Faces",
+   "descTh": "ตัวละครหน้าขาวกลมแขนเส้น ลายเส้นนุ่ม ภาพละลายเข้าหากัน กระดาษและตัวเลขวงปากกาแดง กล่องนับมุมจอ",
+   "descEn": "White round-faced people with line arms, soft lines, dissolves, papers and numbers circled in red pen, a corner counter.",
+   "aspects": [
+    "9:16",
+    "16:9",
+    "1:1",
+    "4:5"
+   ],
+   "at": "2026-12-25T04:16:27.361Z",
+   "note": "Subtitles end with their scene; things are followed",
+   "demo": null
+  }
+ ]
 }
