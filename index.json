@@ -83,7 +83,7 @@
   },
   {
    "id": "night-timer",
-   "version": "1.0.2",
+   "version": "1.0.3",
    "nameTh": "กราฟิกโทนมืด",
    "nameEn": "Dark Graphic",
    "descTh": "ภาพโทนมืดตัดเส้นคม กล่องเลขแดงนับถอยหลัง การ์ดข้อความ หน้าจอมือถือ ซับทองและแดง",
@@ -99,8 +99,14 @@
     "mp4": "demo.mp4",
     "thumb": "thumb.jpg"
    },
-   "publishedAt": "2026-12-25T04:17:11.391Z",
+   "publishedAt": "2026-12-25T15:29:21.445Z",
    "history": [
+    {
+     "version": "1.0.2",
+     "commit": "6463de3cd7910975f6345753528e688c456cd27a",
+     "tag": "night-timer-v1.0.0",
+     "at": "2026-12-25T04:17:11.391Z"
+    },
     {
      "version": "1.0.1",
      "commit": "b6e18efe44a969385d65ae211ebc0aac3f605967",
