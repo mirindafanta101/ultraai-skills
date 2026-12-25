@@ -1,0 +1,387 @@
+{
+ "title": "คนขายร่มในเมืองที่ฝนไม่ตก",
+ "mood": "rag",
+ "narrator": {
+  "voice": {
+   "sex": "m",
+   "pitch": 8,
+   "rate": 6
+  }
+ },
+ "sets": {
+  "shop": {
+   "base": "bar",
+   "wall": "#4f6f6a",
+   "counter": "#5a3b26",
+   "sign": [
+    "ร่มคันละ",
+    "10฿"
+   ]
+  }
+ },
+ "cast": {
+  "pong": {
+   "design": {
+    "hat": "flat",
+    "hatCol": "#3f6f73",
+    "top": "#d9774a",
+    "outfit": "vest",
+    "skin": "#e8b98c"
+   }
+  },
+  "aunt": {
+   "design": {
+    "hair": "bun",
+    "hairCol": "#6b6470",
+    "top": "#3c7f86",
+    "outfit": "dress",
+    "skin": "#dca57c"
+   }
+  },
+  "uncle": {
+   "design": {
+    "hat": "cone",
+    "top": "#8a9a4a",
+    "under": "#5b4a3a",
+    "outfit": "overall",
+    "skin": "#b97f56"
+   }
+  },
+  "boy": {
+   "design": {
+    "hair": "short",
+    "hairCol": "#2a2024",
+    "top": "#d8b23c",
+    "outfit": "tunic",
+    "skin": "#e3ae84",
+    "k": 0.75
+   }
+  }
+ },
+ "shots": [
+  {
+   "scene": "street",
+   "cam": [
+    0.3,
+    1.5,
+    7.2,
+    0,
+    1.5,
+    0
+   ],
+   "cast": {
+    "pong": {
+     "x": -0.2,
+     "z": 2.6,
+     "pose": "wave",
+     "expr": "grin"
+    }
+   },
+   "lines": [
+    {
+     "text": "มีเมืองหนึ่ง *ฝนไม่ตก*มาสิบปี"
+    }
+   ],
+   "bubbles": [
+    {
+     "icon": "☀️",
+     "x": 540,
+     "y": 300,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "shop",
+   "cam": [
+    0,
+    1.7,
+    5.4,
+    0.1,
+    1.45,
+    0
+   ],
+   "cast": {
+    "pong": {
+     "x": 0.2,
+     "z": 1.1,
+     "expr": "grin",
+     "pose": "point"
+    }
+   },
+   "lines": [
+    {
+     "text": "แต่*โป้ง*มาเปิดร้านขาย*ร่ม*"
+    }
+   ],
+   "bubbles": [
+    {
+     "icon": "☂️",
+     "x": 180,
+     "y": 330,
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "scene": "shop",
+   "cam": [
+    -0.1,
+    1.8,
+    7.2,
+    0,
+    1.35,
+    0
+   ],
+   "cast": {
+    "pong": {
+     "x": 0.2,
+     "z": 1.1,
+     "expr": "worry",
+     "pose": "idle"
+    },
+    "aunt": {
+     "x": -0.8,
+     "z": 2.7,
+     "expr": "laugh",
+     "pose": "idle"
+    },
+    "uncle": {
+     "x": 0.95,
+     "z": 2.8,
+     "expr": "laugh",
+     "pose": "cheer",
+     "face": -1
+    }
+   },
+   "lines": [
+    {
+     "text": "คน*ทั้งตลาด*หัวเราะเขา"
+    },
+    {
+     "text": "ขายได้~ศูนย์~คัน"
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "scene": "street",
+   "cam": [
+    -0.1,
+    1.5,
+    7.0,
+    -0.2,
+    1.3,
+    0
+   ],
+   "cast": {
+    "pong": {
+     "x": -0.5,
+     "z": 2.6,
+     "pose": "think",
+     "expr": "neutral"
+    },
+    "boy": {
+     "x": 0.55,
+     "z": 2.5,
+     "face": -1,
+     "expr": "sad",
+     "pose": "head"
+    }
+   },
+   "lines": [
+    {
+     "text": "วันนั้น เด็กคนหนึ่ง*ร้อนจนหน้ามืด*"
+    }
+   ],
+   "bubbles": [
+    {
+     "icon": "🥵",
+     "x": 560,
+     "y": 330,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "street",
+   "cam": [
+    0,
+    1.55,
+    7.0,
+    0,
+    1.35,
+    0
+   ],
+   "cast": {
+    "pong": {
+     "x": -0.4,
+     "z": 2.6,
+     "pose": "show",
+     "hold": "☂️",
+     "expr": "happy"
+    },
+    "boy": {
+     "x": 0.5,
+     "z": 2.5,
+     "face": -1,
+     "expr": "happy",
+     "pose": "idle"
+    }
+   },
+   "lines": [
+    {
+     "text": "โป้งเลย*กางร่มให้*"
+    }
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.3,
+     0.6
+    ]
+   ]
+  },
+  {
+   "scene": "shop",
+   "cam": [
+    -0.3,
+    1.6,
+    4.7,
+    -0.1,
+    1.6,
+    0
+   ],
+   "cast": {
+    "pong": {
+     "x": 0.45,
+     "z": 1.1,
+     "expr": "grin",
+     "pose": "hips"
+    }
+   },
+   "sign": false,
+   "props": [
+    {
+     "kind": "sign",
+     "x": -0.15,
+     "y": 1.95,
+     "z": 0.1,
+     "rot": -0.05,
+     "rows": [
+      "ร่มกันแดด",
+      "10฿"
+     ],
+     "k": 1
+    }
+   ],
+   "lines": [
+    {
+     "text": "คืนนั้นเขาแก้ป้าย *แค่คำเดียว*"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "scene": "shop",
+   "cam": [
+    0,
+    1.8,
+    7.4,
+    0,
+    1.35,
+    0
+   ],
+   "sign": false,
+   "cast": {
+    "pong": {
+     "x": 0.2,
+     "z": 1.1,
+     "expr": "laugh",
+     "pose": "cheer"
+    },
+    "aunt": {
+     "x": -0.95,
+     "z": 2.7,
+     "hold": "☂️",
+     "pose": "show",
+     "expr": "happy"
+    },
+    "uncle": {
+     "x": 0.95,
+     "z": 2.8,
+     "hold": "☂️",
+     "pose": "show",
+     "expr": "happy"
+    },
+    "boy": {
+     "x": 0,
+     "z": 3,
+     "hold": "☂️",
+     "pose": "show",
+     "expr": "happy"
+    }
+   },
+   "lines": [
+    {
+     "text": "เช้ามา*คิวยาวถึงหน้าวัด*"
+    }
+   ],
+   "bubbles": [
+    {
+     "kind": "coin",
+     "icon": "10฿",
+     "x": 560,
+     "y": 330,
+     "at": 0.6,
+     "sfx": "coin"
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.1,
+     0.7
+    ]
+   ]
+  },
+  {
+   "scene": "shop",
+   "cam": [
+    0.1,
+    1.65,
+    4.3,
+    0.1,
+    1.45,
+    0
+   ],
+   "sign": false,
+   "cast": {
+    "pong": {
+     "x": 0.1,
+     "z": 1.1,
+     "expr": "wink",
+     "pose": "think"
+    }
+   },
+   "lines": [
+    {
+     "text": "ของไม่ได้ผิด แค่*บอกผิดเรื่อง*"
+    }
+   ],
+   "tail": 0.6
+  }
+ ]
+}
