@@ -37,7 +37,7 @@
   },
   {
    "id": "folk-ghost-tale",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "nameTh": "หน้ากลมขาว",
    "nameEn": "White Round Faces",
    "descTh": "ตัวละครหน้าขาวกลมแขนเส้น ลายเส้นนุ่ม ภาพละลายเข้าหากัน กระดาษและตัวเลขวงปากกาแดง กล่องนับมุมจอ",
@@ -53,8 +53,14 @@
     "mp4": "demo.mp4",
     "thumb": "thumb.jpg"
    },
-   "publishedAt": "2026-12-25T02:02:14.066Z",
+   "publishedAt": "2026-12-25T04:16:44.841Z",
    "history": [
+    {
+     "version": "1.0.1",
+     "commit": "dee2afc3380ecc075f37f30e65add0525a26a4e6",
+     "tag": "folk-ghost-tale-v1.0.0",
+     "at": "2026-12-25T02:02:14.066Z"
+    },
     {
      "version": "1.0.0",
      "commit": "1d240b89dce46e3e60887a065f8634ff341425c6",

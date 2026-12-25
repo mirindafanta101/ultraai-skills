@@ -15,12 +15,23 @@ build stops; there is no other voice source.
 1. **Script**: short Thai lines, one subtitle row each (38 characters at most). Hook in the first shot, one idea per shot, end on a turn. If the user gave only a topic, write the story yourself and go on.
 2. **New cast and places for every story.** Design the people from the story with the `design` fields below; never reuse the example's people (ต้น, ยายแม้น, ลุงดำ) or copy characters from an existing series. Paint the story's own places (see *Places*); use a ready-made scene only when the story really needs that kind of place or the user asks for it.
 3. **Write** `episodes/<slug>/story.json` (and `episodes/<slug>/places/*.js`). The aspect is the one the app gives (`ULTRAAI_ASPECT`); never change it, and lay every shot out for it (see *Aspect and placing*). Voices: give each person and the narrator `sex`, `age`, `persona`; the app picks and keeps the voice.
-4. **Preview**: `python <this folder>/make.py episodes/<slug>/story.json --preview`, then look at `sheet.png` (one still per shot, taken at 80 % of the shot). Fix cut-off heads, text over faces, overlapping people, wrong poses.
-5. **Render**: the same command without `--preview`. Look at `sheet.png` again and report the QA lines as printed. QA covers length, sound, black or frozen picture, loudness, subtitle length and overlapping voices, not acting or voice quality. You cannot hear the clip: ask the user to listen.
+4. **Things**: write `episodes/<slug>/continuity.md` next to story.json before the first preview: which things change place in the story and where each one is in every shot (see *Things that change place*).
+5. **Preview**: `python <this folder>/make.py episodes/<slug>/story.json --preview`, then look at `sheet.png` (one still per shot, taken at 80 % of the shot). Fix cut-off heads, text over faces, overlapping people, wrong poses. Then go through `continuity.md` row by row against the stills and fix every difference before the render.
+6. **Render**: the same command without `--preview`. Look at `sheet.png` again, go through `continuity.md` again (a difference = fix it and render again), and report the QA lines as printed. QA covers length, sound, black or frozen picture, loudness, subtitle length and overlapping voices, not acting or voice quality. You cannot hear the clip: ask the user to listen.
 
 Exit code 0 = made, 2 = made with QA problems, 1 = not made. `--out DIR` changes the output folder, `--check` tests the machine.
 If the voice tool fails, the build stops with its message; finished voices are cached (`CACHE/<sha1>.wav`) and only missing lines are asked for again.
 Rendering takes about 3 s per second of video on a 6-core laptop; use the background for more than 45 s of video.
+
+## Things that change place
+
+A thing that is given, taken, sold, eaten, broken or moved is gone from where it was, in every later shot, until the story puts it back. "The last one" is one: never two in a picture, or one in a hand and one still in its old place.
+
+- `continuity.md` has one row per shot: `shot | thing | where it is (place, whose hand, gone) | how many are seen`. Count also what a pose or `hold` puts in a hand.
+- Never paint such a thing inside `paint` (the place is painted once and stays for good). Put it on the shot with `props`, which does not carry over; a kind of your own goes at the top of a place file: `PROPS.umbrella = (g, p) => {…}` (drawn around 0,0, placed by the shot's `x`, `y`), then `"props": [{"kind": "umbrella", "x": 880, "y": 470}]` only on the shots where it is there. For a part of the place itself (open door, empty shelf) use a second set id with other options, as `dormOpen` below.
+- When a thing changes hands in the middle of a shot, start a new shot there, so that no shot shows it in both places.
+- People too: what someone wears or carries stays with them from shot to shot, and time, weather and light agree with the story.
+- In the last answer, say that the things were checked in the finished clip, and name any difference left.
 
 ## Rhythm
 
