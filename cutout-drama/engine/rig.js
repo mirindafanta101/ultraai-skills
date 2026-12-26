@@ -2,6 +2,7 @@
 const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 const INK = '#0d0e1c';
 const POSES = { // hand targets in torso heights from the shoulder centre (x forward, y down). hn/hf = hand kinds
+  // The elbow is a hinge: it points back when the arm hangs and down when it reaches forward. Exceptions: low = the far hand crosses the chest, up = near hand on the head, elbow out behind
   idle:   { n: [-.5, .85], f: [.22, .72] },
   chest:  { n: [.45, .12], f: [.55, .98], hn: 'fist' },
   point:  { n: [1.0, .28], f: [.42, .92], hn: 'point' },
@@ -9,8 +10,8 @@ const POSES = { // hand targets in torso heights from the shoulder centre (x for
   reach:  { n: [.2, .45], f: [1.02, -.42] },
   reach_keys: { n: [.2, .45], f: [1.02, -.42], hn: 'keys' },
   folded: { n: [.12, .47], f: [.42, .48] },
-  gasp:   { n: [.1, -.05], f: [.3, .02] },
-  gasp_phone: { n: [.1, -.05], f: [.3, .02], hn: 'film' },
+  gasp:   { n: [.16, .07], f: [.41, .07] },
+  gasp_phone: { n: [.16, .07], f: [.41, .07], hn: 'film' },
   guard:  { n: [.02, .85], f: [.5, .87] },
   slump:  { n: [-.38, .82], f: [.42, .82] },
   accuse: { n: [.98, -.1], f: [.5, .72], hn: 'point' },
@@ -18,7 +19,7 @@ const POSES = { // hand targets in torso heights from the shoulder centre (x for
   phone:  { n: [.62, -.02], f: [.3, .5], hn: 'phone' },
   mic:    { n: [.34, .1], f: [.5, .9], hn: 'mic' },
   fight:  { n: [.45, .1], f: [.75, .05], hn: 'fist', hf: 'fist' },
-  cross:  { n: [.38, .4], f: [-.2, .42] },
+  cross:  { n: [.38, .4], f: [-.2, .42], low: true },
   wai:    { n: [.4, .1], f: [.42, .1], hn: 'fist' },
 };
 const SHADE = { '#aef2d8': '#72dcb6', '#17a37c': '#118263', '#dcfaee': '#a8ecd2' };
@@ -37,7 +38,8 @@ function ik(a, b, l1, l2, dir) {
 }
 function limb(g, d, pts, w, col, opt = {}) { // rounded shoulder, mitred elbow, two-tone
   const path = () => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); };
-  g.lineJoin = d.roundJoint ? 'round' : 'miter'; g.miterLimit = 1.9; g.lineCap = opt.cap || 'round';
+  const [p, q, e] = pts, sharp = e && Math.cos(Math.atan2(p[1] - q[1], p[0] - q[0]) - Math.atan2(e[1] - q[1], e[0] - q[0])) > .42; // folded tighter than 65 degrees: a mitre would be cut open there
+  g.lineJoin = d.roundJoint || sharp ? 'round' : 'miter'; g.miterLimit = 1.9; g.lineCap = opt.cap || 'round';
   path(); g.lineWidth = w + d.lw * 2; g.strokeStyle = d.ink; g.stroke();
   path(); g.lineWidth = w; g.strokeStyle = shade(col, -.2); g.stroke();
   g.save(); g.translate(opt.sx ?? w * .1, 0); path(); g.lineWidth = w * .78; g.strokeStyle = col; g.stroke(); g.restore();
@@ -205,7 +207,9 @@ function foot(g, d, x, y, L) {
 // st: {pose, posePrev, poseT, expr, open, blink, look, t, walk(phase|null), lean, seed, tilt}
 function puppet(g, d, st) {
   const t = st.t + st.seed * 1.7, br = Math.sin(t * 2.1) * 1.2, hip = -d.legH, sh = hip - d.torsoH + br * .6;
-  const P = POSES[st.pose] || POSES.idle, Q = POSES[st.posePrev] || P, k = st.poseT ?? 1, mix = n => [lerp(Q[n][0], P[n][0], k), lerp(Q[n][1], P[n][1], k)];
+  const P = POSES[st.pose] || POSES.idle, Q = POSES[st.posePrev] || P, k = st.poseT ?? 1, bend = k > .5 ? P : Q,
+    tx = (p, n) => n === 'f' && p.f[1] > .6 ? Math.max(p.f[0], d.tw * .5 / (d.poseH || d.torsoH)) : p[n][0], // a hanging far hand stays in sight in front of a wide body
+    mix = n => [lerp(tx(Q, n), tx(P, n), k), lerp(Q[n][1], P[n][1], k)];
   const wk = st.walk; let bob = 0; g.lineCap = 'round'; g.lineJoin = 'round';
   // legs
   const legs = [[1, .5], [-1, 0]].map(([s, ph]) => {
@@ -225,8 +229,8 @@ function puppet(g, d, st) {
   const tgt = v => [v[0] * pH, sh + v[1] * pH + Math.sin(t * 2.1 + 1) * 1.4];
   const gst = (st.open || 0) * 3, swing = wk != null ? Math.sin(wk * TAU) * d.torsoH * .3 : 0;
   const N = tgt(mix('n')), F = tgt(mix('f')); N[1] -= gst; F[1] -= gst * .5; if (wk != null) { N[0] += swing; F[0] -= swing; }
-  const al = pH * d.armLen, arm = (s, h, up, kind, wrap) => {
-    let [el, hd] = ik(s, h, al * .52, al * .48, 1), alt = ik(s, h, al * .52, al * .48, -1)[0]; if (up ? alt[0] < el[0] : alt[1] > el[1] + 1) el = alt;
+  const al = pH * d.armLen, arm = (s, h, flip, kind, wrap) => { // one bending direction for every arm; flip only for poses marked low / up
+    const [el, hd] = ik(s, h, al * .52, al * .48, flip ? -1 : 1);
     const ang = Math.atan2(hd[1] - el[1], hd[0] - el[0]), st2 = d.outfit === 'track' ? { off: [-3.2, 3.2], w: 2.6, c: '#ead9d6' } : null, sleeve = d.sleeve || d.top;
     const bare = d.outfit === 'bare' || d.outfit === 'tank';
     limb(g, d, [s, el, hd], d.arm, bare ? d.skin : sleeve, { stripe: st2 });
@@ -237,14 +241,14 @@ function puppet(g, d, st) {
   };
   const wrapN = d.wrapArms || d.glove ? 'w' : null, wrapF = d.wrapArms ? 'w' : d.glove ? 'glove' : null;
   const farOver = ['folded', 'gasp', 'wai'].includes(st.pose);
-  if (!farOver) arm(sF, F, false, P.hf, wrapF);
+  if (!farOver) arm(sF, F, bend.low, P.hf, wrapF);
   if (d.outfit === 'bare') { limb(g, d, [[0, sh - 10], [0, sh + 12]], d.tw * .42, d.skin, { cap: 'butt' }); }
   torso(g, d, { sh, hip: hip });
-  if (farOver && st.pose !== 'gasp') arm(sF, F, false, P.hf, wrapF);
+  if (farOver && st.pose !== 'gasp') arm(sF, F, bend.low, P.hf, wrapF);
   const nodY = Math.sin(t * 2.1 - .5) * .9 - (st.open || 0) * 1.5;
   const hd = () => { g.save(); g.translate(d.headX || 4, sh - d.hh + 5 + nodY); g.rotate((st.tilt || 0) + Math.sin(t * .9) * .018 + (st.open || 0) * -.012); head(g, d, st); g.restore(); };
-  if (st.pose === 'gasp') { hd(); arm(sF, F, false, P.hf, wrapF); arm(sN, N, false, P.hn, wrapN); }
-  else if (P.up) { hd(); arm(sN, N, true, P.hn, wrapN); }
+  if (st.pose === 'gasp') { hd(); arm(sF, F, bend.low, P.hf, wrapF); arm(sN, N, false, P.hn, wrapN); }
+  else if (P.up) { hd(); arm(sN, N, bend.up, P.hn, wrapN); }
   else { arm(sN, N, false, P.hn, wrapN); hd(); if (P.n[1] < .25) arm(sN, N, false, P.hn, wrapN); }
   g.restore();
 }

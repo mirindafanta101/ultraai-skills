@@ -83,6 +83,7 @@ A thing that is given, taken, sold, eaten, broken or moved is gone from where it
 - `face`: 1 looks right, -1 looks left. Characters in a conversation face each other.
 
 **Poses**: idle chest point keys reach reach_keys folded gasp gasp_phone guard slump accuse grab phone mic fight cross wai
+  Elbows: the rig bends every arm like a real one (back when it hangs, down when it reaches forward; only `grab` lifts the elbow behind the head). In `sheet.png` no elbow may point forward out of the belly. A new pose in `engine/rig.js` needs only hand targets; add `low` (far hand crosses the chest) or `up` (near hand on the head) for those two cases, and look at it on a narrow and a wide body (`tw` 56 and 106).
 **Expressions**: neutral worry smile sly cold angry shock sad pain up
 **Colours**: white cream gold red green blue lilac pink, or any CSS colour
 **Ready-made sets**: trophy_hall market alley house room dorm dorm_open dorm_day corridor void. (dorm: wardrobe x 60–290, bed x 400–780, door x 1000–1196; corridor: doors 308/309/310.) `props: ["stool"]` works in trophy_hall
