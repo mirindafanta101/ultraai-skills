@@ -1,0 +1,1024 @@
+{
+ "title": "ห้อง 309",
+ "mood": "tense",
+ "narrator": {
+  "voice": {
+   "sex": "m",
+   "pitch": 6,
+   "rate": -10
+  }
+ },
+ "cast": {
+  "toei": {
+   "name": "เตย",
+   "sub": "gold",
+   "voice": {
+    "sex": "f",
+    "pitch": 16,
+    "rate": -8
+   },
+   "design": {
+    "hair": "bun",
+    "hairCol": "#3a2430",
+    "skin": "#f3c49a",
+    "top": "#e9b949",
+    "outfit": "tee",
+    "shortSleeve": true,
+    "sleeve": "#f3c49a",
+    "bottom": "#4a5f8e",
+    "eye": 0.19,
+    "tw": 58
+   }
+  },
+  "chai": {
+   "name": "ลุงชัย ผู้ดูแลหอ",
+   "sub": "red",
+   "voice": {
+    "sex": "m",
+    "pitch": -14,
+    "rate": -12
+   },
+   "design": {
+    "hair": "swoosh",
+    "hairCol": "#4b4a52",
+    "skin": "#c08a62",
+    "top": "#6d7467",
+    "outfit": "shirt",
+    "belt": "#1a1b24",
+    "bottom": "#2c2a35",
+    "stubble": true,
+    "nose": true,
+    "wrinkle": true,
+    "brow": 2.4,
+    "torsoH": 112,
+    "legH": 140,
+    "poseH": 134,
+    "armLen": 0.88,
+    "tw": 80,
+    "round": 2.9
+   }
+  },
+  "prae": {
+   "name": "ผีในตู้",
+   "sub": "green",
+   "ghost": true,
+   "voice": {
+    "sex": "f",
+    "pitch": -22,
+    "rate": -16,
+    "fx": "aecho=0.8:0.6:70:0.3"
+   },
+   "design": {
+    "headband": 0,
+    "hair": "long",
+    "moustache": false,
+    "outfit": "tee",
+    "top": "#5cd0ab",
+    "shortSleeve": true,
+    "sleeve": "#aef2d8",
+    "wrapArms": false,
+    "sash": false,
+    "bottomKind": "pants",
+    "bottom": "#17a37c",
+    "belt": null,
+    "belly": 0,
+    "dome": 0
+   }
+  },
+  "pol": {
+   "name": "ตำรวจ",
+   "sub": "blue",
+   "voice": {
+    "sex": "m",
+    "pitch": 4,
+    "rate": -6
+   },
+   "design": {
+    "hair": "short",
+    "hairCol": "#1d1c26",
+    "skin": "#d9a272",
+    "top": "#8a6f4d",
+    "outfit": "shirt",
+    "belt": "#1a1b24",
+    "bottom": "#6b5539",
+    "torsoH": 108,
+    "legH": 145,
+    "poseH": 132,
+    "armLen": 0.86,
+    "tw": 74
+   }
+  }
+ },
+ "shots": [
+  {
+   "set": "corridor",
+   "hud": {
+    "place": "หอพักท้ายซอย",
+    "time": "วันเสาร์ 18:10",
+    "tag": "ห้อง 309"
+   },
+   "cam": [
+    1,
+    640,
+    360
+   ],
+   "cast": {
+    "toei": {
+     "x": 330,
+     "y": 565,
+     "face": 1,
+     "pose": "idle",
+     "expr": "neutral",
+     "enter": {
+      "from": -60,
+      "dur": 1.8
+     }
+    }
+   },
+   "lines": [
+    {
+     "text": "ห้อง 309 ไม่มีใครอยู่เกินสามคืน",
+     "say": "ห้องสามศูนย์เก้า ไม่มีใครอยู่เกินสามคืน"
+    }
+   ],
+   "labels": [
+    {
+     "text": "ไม่เกิน 3 คืน",
+     "x": 960,
+     "y": 200,
+     "color": "red",
+     "at": 1.6,
+     "size": 60,
+     "sfx": "boom"
+    }
+   ]
+  },
+  {
+   "cam": [
+    2.1,
+    400,
+    330
+   ],
+   "cast": {
+    "toei": {
+     "x": 380,
+     "expr": "smile",
+     "pose": "chest"
+    }
+   },
+   "lines": [
+    {
+     "text": "แต่เตยเห็นแค่ค่าเช่า"
+    }
+   ],
+   "labels": [
+    {
+     "text": "เดือนละ 1,200",
+     "x": 1010,
+     "y": 200,
+     "color": "gold",
+     "at": 0.7,
+     "size": 62,
+     "sfx": "ding"
+    }
+   ]
+  },
+  {
+   "cam": [
+    1.6,
+    620,
+    350
+   ],
+   "cast": {
+    "toei": {
+     "x": 470,
+     "expr": "neutral",
+     "pose": "idle"
+    },
+    "chai": {
+     "x": 790,
+     "y": 570,
+     "face": -1,
+     "pose": "keys",
+     "expr": "sly"
+    }
+   },
+   "lines": [
+    {
+     "who": "chai",
+     "text": "กลางคืนได้ยินอะไร อย่าไปสนใจนะหนู"
+    }
+   ],
+   "sfx": [
+    [
+     "keys",
+     0.2
+    ]
+   ]
+  },
+  {
+   "set": "dorm",
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "ตี 2:00",
+    "tag": "คืนที่ 1"
+   },
+   "cam": [
+    1.35,
+    440,
+    370
+   ],
+   "cast": {
+    "toei": {
+     "x": 610,
+     "y": 560,
+     "face": -1,
+     "pose": "idle",
+     "expr": "worry"
+    }
+   },
+   "lines": [
+    {
+     "text": "คืนแรก มีเสียงเคาะ",
+     "gap": 0.9
+    }
+   ],
+   "labels": [
+    {
+     "text": "ก๊อก ก๊อก ก๊อก",
+     "x": 330,
+     "y": 215,
+     "color": "cream",
+     "at": 0.1,
+     "slam": true,
+     "size": 76,
+     "sfx": "knock"
+    }
+   ]
+  },
+  {
+   "cam": [
+    2.0,
+    200,
+    320
+   ],
+   "cast": {},
+   "lines": [
+    {
+     "text": "เคาะจากข้างในตู้เสื้อผ้า"
+    }
+   ],
+   "labels": [
+    {
+     "text": "ข้างใน",
+     "x": 960,
+     "y": 250,
+     "color": "red",
+     "at": 0.8,
+     "size": 66,
+     "sfx": "boom"
+    }
+   ],
+   "shake": 0.4
+  },
+  {
+   "cam": [
+    2.2,
+    600,
+    330
+   ],
+   "cast": {
+    "toei": {
+     "pose": "gasp",
+     "expr": "shock"
+    }
+   },
+   "lines": [
+    {
+     "who": "toei",
+     "text": "หนูแน่ ๆ หนูตัวใหญ่ด้วย"
+    }
+   ],
+   "tail": 0.45
+  },
+  {
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "ตี 2:00",
+    "tag": "คืนที่ 2"
+   },
+   "cam": [
+    1.15,
+    540,
+    350
+   ],
+   "cast": {
+    "toei": {
+     "x": 800,
+     "y": 565,
+     "face": -1,
+     "pose": "guard",
+     "expr": "shock"
+    },
+    "prae": {
+     "x": 350,
+     "y": 580,
+     "face": 1,
+     "pose": "slump",
+     "expr": "cold"
+    }
+   },
+   "lines": [
+    {
+     "text": "คืนที่สอง หนูตัวนั้นออกมายืน"
+    }
+   ],
+   "sfx": [
+    [
+     "ghost",
+     0,
+     0.35
+    ]
+   ]
+  },
+  {
+   "cam": [
+    2.0,
+    400,
+    310
+   ],
+   "cast": {
+    "prae": {
+     "pose": "accuse",
+     "expr": "angry"
+    }
+   },
+   "lines": [
+    {
+     "who": "prae",
+     "text": "ออกไปจากห้องนี้!"
+    }
+   ],
+   "labels": [
+    {
+     "text": "ออกไป!",
+     "x": 1000,
+     "y": 180,
+     "color": "green",
+     "at": 0.15,
+     "slam": true,
+     "size": 130,
+     "sfx": "boom"
+    }
+   ],
+   "shake": 0.8
+  },
+  {
+   "cam": [
+    2.2,
+    790,
+    330
+   ],
+   "cast": {
+    "toei": {
+     "pose": "folded",
+     "expr": "angry"
+    }
+   },
+   "lines": [
+    {
+     "who": "toei",
+     "text": "ไม่ออกค่ะ จ่ายมัดจำแล้ว"
+    }
+   ],
+   "labels": [
+    {
+     "text": "มัดจำ 2 เดือน",
+     "x": 300,
+     "y": 250,
+     "color": "gold",
+     "at": 0.8,
+     "size": 58,
+     "sfx": "ding"
+    }
+   ],
+   "tail": 0.45
+  },
+  {
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "ตี 1:58",
+    "tag": "คืนที่ 3"
+   },
+   "cam": [
+    1.2,
+    760,
+    350
+   ],
+   "cast": {
+    "toei": {
+     "x": 640,
+     "y": 565,
+     "face": 1,
+     "pose": "idle",
+     "expr": "worry"
+    },
+    "prae": {
+     "x": 960,
+     "y": 580,
+     "face": 1,
+     "pose": "guard",
+     "expr": "worry"
+    }
+   },
+   "lines": [
+    {
+     "text": "คืนที่สาม ผีไม่ไล่แล้ว"
+    },
+    {
+     "text": "แต่ยืนขวางประตู ตัวสั่น"
+    }
+   ],
+   "keys": [
+    {
+     "id": "prae",
+     "at": 2.2,
+     "pose": "reach"
+    }
+   ]
+  },
+  {
+   "cam": [
+    1.9,
+    790,
+    320
+   ],
+   "cast": {
+    "toei": {
+     "x": 660,
+     "pose": "reach"
+    },
+    "prae": {
+     "x": 920,
+     "face": -1,
+     "pose": "slump",
+     "expr": "sad"
+    }
+   },
+   "lines": [
+    {
+     "who": "toei",
+     "text": "พี่คะ ผีกลัวอะไรได้ด้วยเหรอ"
+    }
+   ]
+  },
+  {
+   "cam": [
+    2.3,
+    910,
+    305
+   ],
+   "cast": {
+    "prae": {
+     "expr": "shock",
+     "pose": "gasp"
+    }
+   },
+   "lines": [
+    {
+     "who": "prae",
+     "text": "เขามาแล้ว"
+    }
+   ],
+   "darken": 0.35,
+   "sfx": [
+    [
+     "ghost",
+     0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "cam": [
+    3.0,
+    1050,
+    330
+   ],
+   "cast": {},
+   "lines": [
+    {
+     "text": "ลูกบิดประตูหมุน จากข้างนอก"
+    }
+   ],
+   "sfx": [
+    [
+     "keys",
+     0.2,
+     0.5
+    ]
+   ],
+   "rings": [
+    {
+     "x": 1032,
+     "y": 312,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "set": "corridor",
+   "hud": {
+    "place": "หน้าห้อง 309",
+    "time": "ตี 2:00",
+    "tag": "คืนที่ 3"
+   },
+   "cam": [
+    2.0,
+    680,
+    330
+   ],
+   "cast": {
+    "chai": {
+     "x": 770,
+     "y": 570,
+     "face": -1,
+     "pose": "keys",
+     "expr": "cold"
+    }
+   },
+   "lines": [
+    {
+     "text": "กุญแจสำรอง มีอยู่คนเดียว"
+    }
+   ],
+   "labels": [
+    {
+     "text": "กุญแจสำรอง",
+     "x": 300,
+     "y": 240,
+     "color": "red",
+     "at": 0.3,
+     "size": 60,
+     "sfx": "boom"
+    }
+   ]
+  },
+  {
+   "set": "dorm",
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "ตี 2:00",
+    "tag": "คืนที่ 3"
+   },
+   "cam": [
+    1.9,
+    790,
+    320
+   ],
+   "cast": {
+    "toei": {
+     "x": 660,
+     "face": 1,
+     "pose": "guard",
+     "expr": "shock"
+    },
+    "prae": {
+     "x": 900,
+     "face": 1,
+     "pose": "reach",
+     "expr": "worry"
+    }
+   },
+   "lines": [
+    {
+     "text": "เตยเพิ่งเข้าใจ ผีไม่ได้ไล่"
+    },
+    {
+     "text": "ผีกำลังเตือน"
+    }
+   ],
+   "labels": [
+    {
+     "text": "กำลังเตือน",
+     "x": 205,
+     "y": 175,
+     "color": "green",
+     "at": 2.2,
+     "size": 54,
+     "sfx": "boom"
+    }
+   ]
+  },
+  {
+   "set": "dorm_open",
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "ตี 2:01",
+    "tag": "คืนที่ 3"
+   },
+   "cam": [
+    1.25,
+    850,
+    355
+   ],
+   "cast": {
+    "toei": {
+     "x": 640,
+     "y": 565,
+     "face": 1,
+     "pose": "guard",
+     "expr": "shock"
+    },
+    "chai": {
+     "x": 1090,
+     "y": 565,
+     "face": -1,
+     "pose": "idle",
+     "expr": "sly"
+    }
+   },
+   "lines": [
+    {
+     "who": "chai",
+     "text": "อ้าว ยังไม่นอนอีกเหรอหนู"
+    }
+   ]
+  },
+  {
+   "cam": [
+    1.55,
+    900,
+    330
+   ],
+   "flash": true,
+   "shake": 1,
+   "cast": {
+    "chai": {
+     "x": 1100,
+     "expr": "shock",
+     "pose": "gasp"
+    },
+    "prae": {
+     "x": 850,
+     "y": 580,
+     "face": 1,
+     "pose": "accuse",
+     "expr": "angry"
+    }
+   },
+   "lines": [
+    {
+     "who": "prae",
+     "text": "อย่าแตะน้องเขา!"
+    }
+   ],
+   "labels": [
+    {
+     "text": "อย่าแตะ!",
+     "x": 250,
+     "y": 200,
+     "color": "green",
+     "at": 0.1,
+     "slam": true,
+     "size": 100,
+     "sfx": "boom"
+    }
+   ]
+  },
+  {
+   "cam": [
+    2.3,
+    1080,
+    320
+   ],
+   "cast": {
+    "chai": {
+     "expr": "shock",
+     "pose": "guard"
+    }
+   },
+   "lines": [
+    {
+     "who": "chai",
+     "text": "แพร แกตายไปแล้วนี่"
+    }
+   ],
+   "labels": [
+    {
+     "text": "แพร?",
+     "x": 300,
+     "y": 250,
+     "color": "cream",
+     "at": 0.2,
+     "size": 80
+    }
+   ],
+   "tail": 0.45
+  },
+  {
+   "cam": [
+    1.9,
+    650,
+    320
+   ],
+   "cast": {
+    "toei": {
+     "pose": "gasp",
+     "expr": "shock"
+    }
+   },
+   "lines": [
+    {
+     "text": "แพร คือคนเช่าคนก่อน ที่หายตัวไป"
+    }
+   ],
+   "insets": [
+    {
+     "id": "prae",
+     "x": 1050,
+     "y": 250,
+     "color": "green",
+     "at": 0.3,
+     "zoom": 0.7,
+     "off": [
+      0,
+      0
+     ],
+     "st": {
+      "pose": "slump",
+      "expr": "sad",
+      "face": -1
+     }
+    }
+   ],
+   "labels": [
+    {
+     "text": "หายตัวไป 2 ปี",
+     "x": 1050,
+     "y": 400,
+     "color": "green",
+     "at": 1.2,
+     "size": 46
+    }
+   ]
+  },
+  {
+   "set": "corridor",
+   "hud": {
+    "place": "หน้าห้อง 309",
+    "time": "ตี 2:09",
+    "tag": "คืนที่ 3"
+   },
+   "cam": [
+    1.35,
+    640,
+    350
+   ],
+   "cast": {
+    "chai": {
+     "x": 960,
+     "y": 570,
+     "face": -1,
+     "pose": "slump",
+     "expr": "pain"
+    },
+    "pol": {
+     "x": 740,
+     "y": 568,
+     "face": -1,
+     "pose": "point",
+     "expr": "neutral",
+     "z": 1
+    },
+    "toei": {
+     "x": 460,
+     "y": 565,
+     "face": 1,
+     "pose": "idle",
+     "expr": "worry"
+    }
+   },
+   "lines": [
+    {
+     "who": "pol",
+     "text": "ใครเป็นคนโทรแจ้งครับ"
+    }
+   ],
+   "flash": true
+  },
+  {
+   "cam": [
+    1.5,
+    850,
+    340
+   ],
+   "cast": {
+    "pol": {
+     "pose": "idle",
+     "expr": "neutral"
+    },
+    "chai": {
+     "pose": "slump",
+     "expr": "pain"
+    }
+   },
+   "lines": [
+    {
+     "text": "ลุงชัยถูกจับ แต่เตยไม่ได้โทร"
+    }
+   ],
+   "labels": [
+    {
+     "text": "ใครโทร?",
+     "x": 185,
+     "y": 240,
+     "color": "gold",
+     "at": 1.3,
+     "size": 66
+    }
+   ]
+  },
+  {
+   "cam": [
+    2.2,
+    460,
+    330
+   ],
+   "cast": {
+    "toei": {
+     "expr": "shock",
+     "pose": "chest"
+    }
+   },
+   "lines": [
+    {
+     "text": "เบอร์ที่โทรเข้า คือเบอร์ของแพร"
+    }
+   ],
+   "labels": [
+    {
+     "text": "เบอร์ของแพร",
+     "x": 1010,
+     "y": 230,
+     "color": "green",
+     "at": 1.1,
+     "size": 56,
+     "sfx": "boom"
+    }
+   ]
+  },
+  {
+   "set": "dorm_day",
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "7:30",
+    "tag": "เช้าวันใหม่"
+   },
+   "cam": [
+    1.2,
+    600,
+    355
+   ],
+   "cast": {
+    "toei": {
+     "x": 520,
+     "y": 565,
+     "face": 1,
+     "pose": "reach",
+     "expr": "smile"
+    },
+    "prae": {
+     "x": 780,
+     "y": 580,
+     "face": -1,
+     "pose": "slump",
+     "expr": "smile"
+    }
+   },
+   "lines": [
+    {
+     "text": "เตยไม่ย้าย ซื้อข้าวมาสองกล่อง"
+    }
+   ],
+   "labels": [
+    {
+     "text": "ข้าว 2 กล่อง",
+     "x": 1090,
+     "y": 190,
+     "color": "gold",
+     "at": 1.2,
+     "size": 48,
+     "sfx": "ding"
+    }
+   ]
+  },
+  {
+   "set": "dorm",
+   "hud": {
+    "place": "ห้อง 309",
+    "time": "ตี 2:00",
+    "tag": "คืนที่ 4"
+   },
+   "cam": [
+    1.3,
+    480,
+    365
+   ],
+   "cast": {
+    "toei": {
+     "x": 650,
+     "y": 565,
+     "face": -1,
+     "pose": "idle",
+     "expr": "smile"
+    }
+   },
+   "lines": [
+    {
+     "who": "toei",
+     "text": "พี่แพร เลิกเคาะได้แล้วค่ะ",
+     "gap": 0.9
+    }
+   ],
+   "labels": [
+    {
+     "text": "ก๊อก ก๊อก ก๊อก",
+     "x": 330,
+     "y": 215,
+     "color": "cream",
+     "at": 0.1,
+     "slam": true,
+     "size": 76,
+     "sfx": "knock"
+    }
+   ]
+  },
+  {
+   "cam": [
+    1.8,
+    740,
+    320
+   ],
+   "cast": {
+    "toei": {
+     "expr": "shock"
+    },
+    "prae": {
+     "x": 860,
+     "y": 580,
+     "face": -1,
+     "pose": "gasp",
+     "expr": "worry"
+    }
+   },
+   "lines": [
+    {
+     "who": "prae",
+     "text": "พี่อยู่ตรงนี้นะ เตย"
+    }
+   ],
+   "sfx": [
+    [
+     "ghost",
+     0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "cam": [
+    1.9,
+    200,
+    320,
+    2.4,
+    185,
+    315
+   ],
+   "cast": {},
+   "lines": [],
+   "dur": 3.8,
+   "shake": 0.6,
+   "darken": 0.5,
+   "labels": [
+    {
+     "text": "ก๊อก ก๊อก",
+     "x": 930,
+     "y": 280,
+     "color": "red",
+     "at": 0.15,
+     "slam": true,
+     "size": 120,
+     "sfx": "knock"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     1.5,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
