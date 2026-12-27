@@ -1,25 +1,4 @@
 {
  "format": 1,
- "drafts": [
-  {
-   "id": "dark-room-cartoon-story",
-   "version": "1.0.0",
-   "nameTh": "การ์ตูนเล่าเรื่องห้องมืด",
-   "nameEn": "Dark Room Cartoon Story",
-   "descTh": "การ์ตูน 2D ตัวละครขยับได้ เล่าเรื่องวุ่น ๆ ในชีวิตประจำวันแบบลุ้นปนขำ ห้องโทนเข้ม แสงไฟเฉพาะจุด ตัวเอกสีอุ่นเด่นออกมา ตัดภาพไวตามคำพูด",
-   "descEn": "2D cartoon with jointed characters: suspenseful, funny everyday stories in dark teal rooms with pools of light, one warm-coloured hero and quick cuts that follow the voice",
-   "aspects": [
-    "16:9",
-    "9:16",
-    "1:1",
-    "4:5"
-   ],
-   "at": "2026-12-27T04:04:50.262Z",
-   "note": "",
-   "demo": {
-    "tag": "dark-room-cartoon-story-v1.0.0",
-    "releaseId": 499182860
-   }
-  }
- ]
+ "drafts": []
 }
