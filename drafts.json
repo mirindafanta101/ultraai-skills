@@ -16,7 +16,10 @@
    ],
    "at": "2026-12-27T04:04:50.262Z",
    "note": "",
-   "demo": null
+   "demo": {
+    "tag": "dark-room-cartoon-story-v1.0.0",
+    "releaseId": 499182860
+   }
   }
  ]
 }
