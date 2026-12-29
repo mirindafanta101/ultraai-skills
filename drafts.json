@@ -1,4 +1,22 @@
 {
  "format": 1,
- "drafts": []
+ "drafts": [
+  {
+   "id": "lamplight-fable",
+   "version": "1.0.0",
+   "nameTh": "นิทานบ้านไม้ชวนขนลุก",
+   "nameEn": "Lamplight Fable",
+   "descTh": "การ์ตูน 2 มิติแบบตัดชิ้นขยับ เส้นหมึกเข้ม ลายไม้ละเอียด แสงตะเกียงอุ่นสลับคืนสีเย็น เล่าเรื่องใกล้ตัวที่มีอะไรผิดปกติอยู่หนึ่งอย่าง",
+   "descEn": "2D cut-out cartoon with dark ink lines, wood grain and warm lamplight against cold nights, for everyday stories with one thing that is not right",
+   "aspects": [
+    "16:9",
+    "9:16",
+    "1:1",
+    "4:5"
+   ],
+   "at": "2026-12-29T07:58:40.420Z",
+   "note": "",
+   "demo": null
+  }
+ ]
 }
