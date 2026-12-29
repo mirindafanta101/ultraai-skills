@@ -1,0 +1,57 @@
+{
+ "title": "จานที่สอง",
+ "aspect": "16:9",
+ "narrator": {"voice": {"sex": "f", "age": 38, "persona": "Thai storyteller, natural lively pace, never drags, quietly mysterious"}},
+ "cast": {
+  "yai": {
+   "name": "ยายบัว", "voice": {"sex": "f", "age": 72, "persona": "warm old grandmother, gentle, keeps a small secret"},
+   "skin": "#b9794c", "heads": 4.5, "build": 1.08, "jaw": 1.12, "wrinkles": 1, "hair": {"style": "bun", "color": "#a39a8c", "tie": "#a5432c"}, "brows": {"color": "#7d7266", "w": 0.8},
+   "eyes": {"size": 0.95, "color": "#5b3a20"}, "earring": "#d9ae55", "top": {"kind": "blouse", "color": "#b56a72", "pattern": "flowers", "sleeve": "long", "collar": "#e8d3b8"}, "bottom": {"kind": "sarong", "color": "#4a3f63", "hem": "#c99a4a"}, "shoes": "#5a3a24"
+  },
+  "ton": {
+   "name": "ต้น", "voice": {"sex": "m", "age": 11, "persona": "curious Thai boy, natural, half whispering"},
+   "skin": "#c98a5a", "heads": 4, "build": 0.88, "jaw": 1.08, "marks": "mole", "hair": {"style": "short", "color": "#2b1c16"}, "eyes": {"size": 1.18, "color": "#5a3216"},
+   "top": {"kind": "tee", "color": "#46688f", "pattern": "stripes", "collar": "#e2d3ae"}, "bottom": {"kind": "shorts", "color": "#3d5163"}, "shoes": "#6b4a30"
+  },
+  "som": {"name": "เจ้าส้ม", "kind": "cat", "fur": "#cf8238", "fur2": "#f1dcb4", "stripes": "#8c4718", "glow": "#c9cf5a", "collar": "#3f6d8c"}
+ },
+ "music": "eerie",
+ "sets": {"kitchen": {"code": "places/kitchen.js"}, "tabletop": {"code": "places/tabletop.js"}, "doorway": {"code": "places/doorway.js"}, "house": {"code": "places/house.js"}},
+ "shots": [
+  {"id": "s1", "scene": "kitchen", "light": "lamp", "dish": "one", "lead": 0.3, "tail": 0.25, "cam": {"x": 950, "y": 500, "z": 1, "push": 0.18},
+   "lines": [{"text": "ยายอยู่คนเดียว"}],
+   "people": [{"id": "yai", "x": 1240, "y": 905, "scale": 0.72, "turn": -0.5, "look": [-0.6, 0.3], "pose": {"l": [-92, 118], "r": [92, 118], "lh": "fist", "rh": "fist"}, "hold": {"l": {"name": "plate", "color": "#a5432c", "r": 88, "dx": 72, "dy": -10}}, "acts": [{"at": 0, "walkTo": 915, "dur": 1.3}, {"at": 1.3, "turn": 0, "look": [0, 0.8], "tilt": 0.3, "dur": 0.4}]}]},
+  {"id": "s2", "scene": "tabletop", "light": "lamp", "lead": 0.05, "tail": 0.05, "min_dur": 2.1, "cam": {"push": 0.12}, "sfx": [{"name": "tick", "at": 0.5, "gain": 0.6}, {"name": "tick", "at": 1.55, "gain": 0.5}],
+   "lines": [{"text": "แต่ตักข้าวสองจาน"}], "serve": [{"at": 0.5, "food": "rice"}, {"at": 1.55, "food": "egg"}],
+   "hands": [{"who": "yai", "from": [2060, 1240], "start": [2020, 1290], "hold": {"name": "spoon", "size": 1.5, "load": "rice"}, "moves": [
+     {"at": 0, "touch": [1270, 540], "dur": 0.45}, {"at": 0.45, "touch": [1240, 555], "rot": -0.7, "dur": 0.25}, {"at": 0.75, "to": [2020, 1290], "dur": 0.32, "hold": {"name": "spoon", "size": 1.5}},
+     {"at": 1.1, "touch": [1280, 520], "dur": 0.38, "hold": {"name": "spoon", "size": 1.5, "load": "egg"}}, {"at": 1.48, "touch": [1260, 510], "rot": -0.7, "dur": 0.22}, {"at": 1.72, "to": [2020, 1290], "dur": 0.4, "hold": {"name": "spoon", "size": 1.5}}]}],
+   "square": {"cam": {"z": 0.88}}, "tall": {"hands": [{"who": "yai", "from": [1700, 1460], "start": [1700, 1520], "scale": 2.1, "hold": {"name": "spoon", "size": 1.5, "load": "rice"}, "moves": [
+     {"at": 0, "touch": [940, 710], "dur": 0.45}, {"at": 0.45, "touch": [910, 725], "rot": -0.7, "dur": 0.25}, {"at": 0.75, "to": [1700, 1520], "dur": 0.32, "hold": {"name": "spoon", "size": 1.5}},
+     {"at": 1.1, "touch": [950, 690], "dur": 0.38, "hold": {"name": "spoon", "size": 1.5, "load": "egg"}}, {"at": 1.48, "touch": [930, 680], "rot": -0.7, "dur": 0.22}, {"at": 1.72, "to": [1700, 1520], "dur": 0.4, "hold": {"name": "spoon", "size": 1.5}}]}]}},
+  {"id": "s3", "scene": "kitchen", "light": "lamp", "table": false, "blur": 3, "lead": 0.1, "tail": 0.05, "cam": {"x": 740, "y": 380, "z": 1.7, "push": 0.06},
+   "lines": [{"who": "ton", "text": "อีกจานของใครครับยาย"}],
+   "people": [{"id": "ton", "close": 0.62, "frame": [0.46, 0.46], "turn": 0.35, "look": [0.5, 0.6], "acts": [{"at": 0.35, "look": [0.9, -0.2], "mood": "worried", "dur": 0.35}]}]},
+  {"id": "s4", "scene": "kitchen", "light": "lamp", "table": false, "blur": 3, "lead": 0.1, "tail": 0.4, "cam": {"x": 1330, "y": 360, "z": 1.6, "push": 0.08},
+   "lines": [{"who": "yai", "text": "ของคนที่มาตอนดึก"}],
+   "people": [{"id": "yai", "close": 0.58, "frame": [0.5, 0.47], "turn": -0.3, "look": [-0.8, 0.2], "acts": [{"at": "end-0.35", "look": [0, 0], "turn": 0, "mood": "sly", "dur": 0.45}]}]},
+  {"id": "s5", "scene": "kitchen", "light": "lamp", "table": false, "lead": 0, "min_dur": 1.45, "lines": [], "focus": [0.5, 0.5], "cam": {"x": 214, "y": 462, "z": 3.4, "push": 0.12}, "sfx": [{"name": "ding", "at": 0.15, "gain": 0.3}]},
+  {"id": "s5b", "scene": "kitchen", "time": "night", "light": "night", "table": false, "lead": 0, "min_dur": 0.9, "lines": [], "cam": {"x": 1070, "y": 310, "z": 2.6, "push": 0.18}, "sfx": [{"name": "tick", "at": 0.1, "gain": 0.6}, {"name": "tick", "at": 0.6, "gain": 0.6}]},
+  {"id": "s6", "scene": "doorway", "light": "night", "lead": 0.05, "tail": 0.05, "cam": {"x": 880, "y": 540, "push": 0.09}, "focus": [0.47, 0.45],
+   "lines": [{"text": "คืนนั้นหลานแอบดู"}],
+   "people": [{"id": "ton", "close": 0.56, "frame": [0.47, 0.5], "depth": 1, "tilt": -0.5, "look": [-0.9, 0.1], "mood": "calm", "acts": [{"at": 0.9, "look": [0.7, 0.3], "mood": "scared", "dur": 0.4}]}]},
+  {"id": "s7", "scene": "kitchen", "time": "night", "light": "night", "dish": "both", "lead": 0.7, "tail": 0.1, "cam": {"x": 1040, "y": 560, "z": 1.35, "push": 0.1}, "tall": {"cam": {"x": 1125, "z": 1.05}}, "square": {}, "sfx": [{"name": "thud", "at": 0.6, "gain": 0.4}],
+   "lines": [{"who": "ton", "text": "แมวนี่เอง", "voice": {"persona": "relieved whisper of a boy"}}],
+   "people": [{"id": "som", "over": true, "x": 1420, "y": 470, "scale": 0.8, "pose": "eat", "look": [-0.4, 0.8], "tilt": 0.6, "acts": [{"at": 0.12, "x": 1200, "y": 704, "jump": 80, "dur": 0.5}, {"at": 0.85, "tilt": -0.5, "dur": 0.3}]}]},
+  {"id": "s7b", "scene": "kitchen", "time": "night", "light": "night", "dish": "both", "lead": 0, "min_dur": 0.95, "lines": [], "cam": {"x": 1090, "y": 640, "z": 2.7, "push": 0.14},
+   "people": [{"id": "som", "over": true, "x": 1200, "y": 704, "scale": 0.8, "pose": "eat", "look": [-0.4, 0.8], "tilt": -0.5}]},
+  {"id": "s8", "scene": "kitchen", "time": "night", "light": "night", "table": false, "blur": 4, "lead": 0, "min_dur": 1.15, "lines": [], "tall": {"people": {"som": {"close": 0.44}}}, "cam": {"x": 1300, "y": 380, "z": 1.7, "push": 0.17},
+   "people": [{"id": "som", "close": 0.56, "frame": [0.5, 0.5], "pose": "sit", "look": [-0.8, 0.5], "acts": [{"at": 0.4, "look": [0, 0], "lids": 1.2, "dur": 0.3}]}]},
+  {"id": "s9", "scene": "kitchen", "time": "morning", "light": "morning", "table": false, "lead": 0, "tail": 0.05, "cam": {"x": 1352, "y": 500, "z": 2.5, "push": 0.13},
+   "lines": [{"text": "เช้ามาจานสะอาด"}], "sfx": [{"name": "ding", "at": "end", "gain": 0.35}]},
+  {"id": "s10", "scene": "kitchen", "time": "morning", "light": "cold", "table": false, "blur": 3, "lead": 0.1, "tail": 0.35, "cam": {"x": 1050, "y": 370, "z": 1.7, "push": 0.05}, "tall": {"cam": {"x": 1190}, "people": {"ton": {"frame": [0.4, 0.47]}}},
+   "lines": [{"who": "ton", "text": "แมวล้างจานไม่เป็นนี่"}],
+   "people": [{"id": "ton", "close": 0.66, "frame": [0.5, 0.47], "turn": 0.4, "look": [0.9, 0.3], "mood": "worried", "acts": [{"at": "end-0.45", "turn": 0, "look": [0, 0], "mood": "scared", "dur": 0.4}]}]},
+  {"id": "s11", "scene": "house", "light": "night", "lead": 0, "min_dur": 2.3, "lines": [], "title": {"text": "จานที่สอง", "at": 0.5, "y": 0.2}, "fadeOut": 0.3, "vignette": 0.6, "cam": {"x": 940, "y": 540, "push": 0.1}, "sfx": [{"name": "impact", "at": 0.45, "gain": 0.35}]}
+ ]
+}

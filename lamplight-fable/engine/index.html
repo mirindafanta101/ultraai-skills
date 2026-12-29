@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Text;src:url(fonts/Sarabun-Bold.ttf)}
+@font-face{font-family:Sign;src:url(fonts/Mitr-SemiBold.ttf)}
+html,body{margin:0;overflow:hidden;background:#000}canvas{display:block}
+</style>
+<canvas id="c"></canvas>
+<script src="kit.js"></script>
+<script src="draw.js"></script>
+<script src="set.js"></script>
+<script src="people.js"></script>
+<script src="stage.js"></script>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d')
+window.clipCanvas = cv
+window.clipReady = Clip.load().then(() => { cv.width = Clip.W; cv.height = Clip.H; return Promise.all([document.fonts.load('40px Text', 'กa'), document.fonts.load('40px Sign', 'กa')]) })
+window.clipRender = t => Stage.render(ctx, t)
+</script>
