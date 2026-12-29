@@ -16,7 +16,10 @@
    ],
    "at": "2026-12-29T07:58:40.420Z",
    "note": "",
-   "demo": null
+   "demo": {
+    "tag": "lamplight-fable-v1.0.0",
+    "releaseId": 502061671
+   }
   }
  ]
 }
