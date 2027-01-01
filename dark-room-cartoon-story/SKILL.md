@@ -70,6 +70,7 @@ A line without `who` is spoken by the `narrator`. In this style the hero tells t
 - `aspect`: 16:9 (usual), 9:16, 1:1, 4:5. The app may choose another one than the story; fields in `narrow` adjust a shot or a person for the three narrow ones. Check with `--preview`.
 - `music`: tense eerie sad warm comic pulse none. `sfx`: whoosh swish pop ding thud tick riser impact, or a sound file next to story.json.
 - `lead`, `tail`: silence before and after the voice, `min_dur`: shortest length. A shot is never shorter than its voice.
+- The word being spoken is coloured in the subtitle. When the user does not want that: `"highlight": false` at the top of story.json.
 - `|` in a text chooses where the subtitle breaks; `say` is what the voice reads when it differs from the text.
 
 ## Before you hand it over

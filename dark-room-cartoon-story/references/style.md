@@ -95,4 +95,4 @@ place({
 ```
 
 ## 6. Subtitles
-One full sentence in one row, white with a navy outline, over a dark fade at the bottom. The user's subtitle settings are followed. Keep faces, numbers and things that matter above 86 % of the height (72 % in 9:16).
+One full sentence in one row, white with a navy outline, the word being spoken in yellow, over a dark fade at the bottom. In narrow pictures a long sentence takes two or three rows, ended where a phrase ends. The user's subtitle settings are followed. Keep faces, numbers and things that matter above 86 % of the height (72 % in 9:16).

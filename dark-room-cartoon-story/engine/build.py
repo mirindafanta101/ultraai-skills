@@ -97,13 +97,80 @@ def voiced(pcm):
 
 
 # ---------- captions ----------
-def split_words(texts):
-    """Words of each text with the spaces and marks that follow them. Node knows Thai word boundaries. "|" ends a caption."""
+def thai(s): return set(s.split())
+# how well a row may end between two words: 0 at a space, 1 before a word that opens a phrase, 2 anywhere else, 3 inside a phrase
+HOLDS_NEXT = thai("""ไม่ ยัง จะ ที่ ของ ใน บน กับ และ หรือ แต่ ให้ เป็น คือ เพราะ ถ้า กำลัง ต้อง อยาก ขอ ห้าม อย่า เคย ทุก บาง หลาย กี่ การ ความ ผู้ โดย จาก ก็ เพิ่ง ค่อย พอ
+  ตอน เมื่อ แค่ ยิ่ง คง ควร น่า อาจ ได้แต่ ไม่ได้ ไม่เคย ยังไม่ จึง เลยต้อง ถึงต้อง ทั้ง ตั้งแต่ จน แล้วก็ แม้ ถูก โดน ช่วย มัวแต่ พี่ น้า ป้า ลุง ครู เจ๊ คุณ นาย นาง ข้อ ช่าง ใต้ ริม ข้าง หลัง หน้า""")
+HELD = thai("""ก่อน เดียว นี้ นั้น นี่ นั่น โน้น แล้ว อยู่ เลย ไหม มั้ย เหรอ หรือเปล่า คะ ค่ะ ครับ คร้าบ ฮะ จ้ะ จ๊ะ จ้า นะ น่ะ สิ ซิ ล่ะ ละ หรอก เถอะ เถิด ที มั้ง อะ แหละ ไง ด้วย กัน ได้ ไว้ ไป มา ขึ้น
+  ลง ออก เข้า เอง อีก มาก จริงๆ จัง บ้าง ทั้งหมด ว่า ให้ คนเดียว คนนั้น คนนี้ คนก่อน คนนึง คืน ต่อ เสีย ทัน ไหว""")
+OPENS = thai("และ แต่ หรือ เพราะ ที่ ของ ใน บน กับ จาก ถ้า จน เมื่อ ตอน ก็ ไม่ ยัง จะ ต้อง ถึง แล้วก็ อย่า ห้าม ไม่ได้ ยังไม่ เพื่อ ตั้งแต่ เหมือน")
+OPENING = set("\"'“‘([{«*~")  # after a space they belong to the next word
+NUMBER = re.compile(r"(?:[\d๐-๙.,]+|ศูนย์|หนึ่ง|นึง|เอ็ด|สอง|ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ร้อย|พัน|หมื่น|แสน|ล้าน)+")
+THAI = re.compile(r"[\u0e01-\u0e45\u0e47-\u0e4e]+")
+
+
+def split_words(texts, names=()):
+    """Words of each text with the spaces and marks that follow them. "|" ends a caption. Node finds words and marks; Thai is then cut again with
+    thai-words.txt and the names of the story, because Node cuts inside words (ไอ|ติม, คน|เดียว, เรือก|ลับ)."""
     js = """let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const g=new Intl.Segmenter('th',{granularity:'word'})
-      process.stdout.write(JSON.stringify(JSON.parse(s).map(t=>t.split('|').map(p=>{const o=[];let lead=''
-      for(const x of g.segment(p)){if(x.isWordLike)o.push(lead+x.segment),lead='';else if(o.length)o[o.length-1]+=x.segment;else lead+=x.segment}
-      if(lead)o.push(lead);return o}))))})"""
-    return json.loads(run([os.environ.get("ULTRAAI_NODE") or "node", "-e", js], input=json.dumps(texts).encode(), env={**os.environ, "ELECTRON_RUN_AS_NODE": "1"}))
+      process.stdout.write(JSON.stringify(JSON.parse(s).map(t=>t.split('|').map(p=>[...g.segment(p)].map(x=>[x.segment,!!x.isWordLike])))))})"""
+    cut = json.loads(run([os.environ.get("ULTRAAI_NODE") or "node", "-e", js], input=json.dumps(texts).encode(), env={**os.environ, "ELECTRON_RUN_AS_NODE": "1"}))
+    cost = {w: 16 - 1.5 * int(row[0]) for row in (ENGINE / "thai-words.txt").read_text("utf-8").splitlines() if row[:1].isdigit() for w in row.split()[1:]}
+    cost.update({w: 5 for n in names for w in str(n).split() if len(w) > 1})
+    return [[words_of(p, cost) for p in t] for t in cut]
+
+
+def words_of(pieces, cost):
+    out, lead, i = [], "", 0
+    while i < len(pieces):
+        j = i
+        while j < len(pieces) and THAI.fullmatch(pieces[j][0]): j += 1
+        if j > i: new = thai_words([p for p, _ in pieces[i:j]], cost); i = j
+        else:
+            x, word = pieces[i]; i += 1
+            if not word or x == "ๆ":  # marks, spaces and the repeat sign stay with the word before them
+                if out and not (x in OPENING and out[-1][-1:].isspace()): out[-1] += x
+                else: lead += x
+                continue
+            new = [x]
+        out += [lead + new[0], *new[1:]]; lead = ""
+    return out + [lead] if lead else out
+
+
+def thai_words(pieces, cost):
+    """The likeliest words of a run of Thai letters: few and common ones. What is in no list is taken as Node cut it."""
+    run_, ends, n = "".join(pieces), set(), 0
+    for p in pieces: ends.add((n, n + len(p))); n += len(p)
+    # no word begins with a sign that hangs on a letter, or right after a vowel that is written before its letter
+    may = [k in (0, n) or not re.match(r"[\u0e30-\u0e3a\u0e45\u0e47-\u0e4e]", run_[k]) and run_[k - 1] not in "เแโใไ" and run_[k + 1:k + 2] != "\u0e4c" for k in range(n + 1)]
+    best = [(0., 0, False)] + [None] * n  # cost so far, where the word begins, whether it is in no list
+    for k in range(1, n + 1):
+        if not may[k]: continue
+        ways, near = [], True
+        for a in range(k - 1, max(-1, k - 25), -1):
+            if not may[a]: continue
+            w = run_[a:k]
+            if w in cost: ways.append((best[a][0] + cost[w] + 9, a, False))
+            elif (a, k) in ends: ways.append((best[a][0] + 28 + len(w), a, True))
+            elif near: ways.append((best[a][0] + 32, a, True))
+            near = False
+        best[k] = min(ways)
+    out, k, odd = [], n, False
+    while k:
+        _, a, unknown = best[k]
+        if run_[a:k] in ("การ", "ความ") and out and not odd: out[0] = run_[a:k] + out[0]  # they make a noun of the word after them
+        elif unknown and odd: out[0] = run_[a:k] + out[0]  # pieces of one unknown word
+        else: out.insert(0, run_[a:k])
+        k, odd = a, unknown
+    return out
+
+
+def gap(a, b):
+    """How well a row may end between the words a and b."""
+    if a != a.rstrip(): return 0
+    a, b = a.strip(), b.strip()
+    if a in HOLDS_NEXT or b in HELD or b.startswith("คน") and b[2:] in HELD or NUMBER.fullmatch(a) or NUMBER.fullmatch(b): return 3
+    return 1 if b in OPENS or a == "ว่า" else 2
 
 
 def size(word):
@@ -111,21 +178,55 @@ def size(word):
     return max(1, sum(unicodedata.category(c)[0] in "LN" for c in word))
 
 
-def captions(parts, start, end, max_chars):
-    """Shares the time of a line between its words by their length, and groups the words into captions."""
-    flat = [(w, i == len(p) - 1) for p in parts for i, w in enumerate(p)]
-    if not flat: return []
-    total, at, out, chars, fresh = sum(size(w) for w, _ in flat), 0, [], 0, True
-    for w, last in flat:
-        n = len(w.strip())
-        if not fresh and len(parts) == 1 and (chars + n > max_chars or (out[-1]["words"][-1]["text"].endswith(" ") and chars > max_chars * .55)): fresh = True
-        if fresh: out.append({"words": []}); chars = 0
-        t0 = start + (end - start) * at / total; at += size(w)
-        out[-1]["words"].append({"text": w, "t0": round(t0, 3), "t1": round(start + (end - start) * at / total, 3)})
-        chars += len(w); fresh = last
-    for i, c in enumerate(out):
-        c.update(start=c["words"][0]["t0"], end=out[i + 1]["words"][0]["t0"] if i + 1 < len(out) else round(end, 3), text="".join(w["text"] for w in c["words"]).strip())
+def word_times(words, gaps, pcm, a, b):
+    """First and last second of each word in the voice. Words share the time by their length; where the voice is silent, the words on both sides are set
+    against that silence (at a space or the end of a phrase rather than inside one), so that a pause does not move everything after it."""
+    hop = SR // 100; n = max(1, len(pcm) // hop)
+    rms = np.sqrt(np.mean(pcm[:n * hop].reshape(n, -1) ** 2, axis=1)) if len(pcm) >= hop else np.zeros(1)
+    quiet, still, i = rms < np.percentile(rms, 90) * .06, [], 0
+    loud = np.flatnonzero(~quiet)
+    if len(loud) and loud[-1] - loud[0] > 10: a, b = max(a, loud[0] / 100), min(b, (loud[-1] + 1) / 100)  # a breath before the first word is not the word
+    while i < n:
+        j = i
+        while j < n and quiet[j]: j += 1
+        if j - i >= 12 and i / 100 > a + .08 and j / 100 < b - .08: still.append((i / 100, j / 100))
+        i = j + 1
+    sizes = np.cumsum([0] + [size(w) * (2 if "ๆ" in w else 1) for w in words]); share = sizes / sizes[-1]; talk = b - a - sum(q - p for p, q in still)
+    # each silence gets a place between two words, or none (then it belongs to a word)
+    cost, said = [(0., ())] + [(1e9, ())] * (len(words) - 1), 0.
+    for k, (p, q) in enumerate(still):
+        said = (p - a - sum(y - x for x, y in still[:k])) / talk
+        new = [(c + (q - p) * 1.2, w) for c, w in cost]
+        for m in range(1, len(words)):
+            c, w = min(cost[:m]); c += abs(said - share[m]) * talk + gaps[m - 1] * (.06 + .35 * (q - p))
+            new[m] = min(new[m], (c, w + ((m, p, q),)))
+        cost = new
+    marks = [(0, a, a), *min(cost)[1], (len(words), b, b)]; out = []
+    for (m0, _, t0), (m1, t1, _) in zip(marks, marks[1:]):
+        for m in range(m0, m1): out.append(tuple(t0 + (t1 - t0) * (sizes[x] - sizes[m0]) / (sizes[m1] - sizes[m0]) for x in (m, m + 1)))
     return out
+
+
+def captions(parts, pcm, start, a, b, max_chars):
+    """Times of the words of a line, and the words grouped into captions. a, b: where the voice begins and ends in pcm."""
+    words = [w for p in parts for w in p]
+    if not words: return []
+    gaps = [gap(x, y) for x, y in zip(words, words[1:])] + [0]
+    times = word_times(words, gaps, pcm, a, b)
+    flat = [{"text": w, "t0": round(start + t0, 3), "t1": round(start + t1, 3), "gap": g} for w, g, (t0, t1) in zip(words, gaps, times)]
+    groups, at = [], 0
+    for p in parts:
+        if p: groups.append(flat[at:at + len(p)]); at += len(p)
+    length = lambda ws: len("".join(w["text"] for w in ws).strip())
+    if len(parts) == 1:
+        groups, rest = [], flat
+        while rest:
+            n = 1
+            while n < len(rest) and length(rest[:n + 1]) <= max_chars and not (rest[n - 1]["gap"] == 0 and length(rest[:n]) > max_chars * .55): n += 1
+            # a line too long for one caption ends its first one at the best place in its second half
+            if n < len(rest) and rest[n - 1]["gap"]: n = min((k for k in range(1, n + 1) if k == n or length(rest[:k]) > max_chars * .45), key=lambda k: (rest[k - 1]["gap"], -k))
+            groups.append(rest[:n]); rest = rest[n:]
+    return [{"words": g, "start": g[0]["t0"] if i else round(start + a, 3), "end": groups[i + 1][0]["t0"] if i + 1 < len(groups) else round(start + b, 3), "text": "".join(w["text"] for w in g).strip()} for i, g in enumerate(groups)]
 
 
 # ---------- timing ----------
@@ -145,7 +246,7 @@ def plan(story, style, out):
     todo = [(l, voice_of(l, story, f"shot {i + 1}")) for i, s in enumerate(story["shots"]) for l in s["lines"]]
     jobs = [{"text": spoken(l), "voice": v, "who": l.get("who") or None, "file": str(voice_file(spoken(l), v))} for l, v in todo]
     get_voices(jobs, out)
-    words, files = iter(split_words([l["text"] for l, _ in todo])), iter(j["file"] for j in jobs)
+    words, files = iter(split_words([l["text"] for l, _ in todo], [c["name"] for c in story["cast"].values() if c.get("name")])), iter(j["file"] for j in jobs)
     t, shots, track = 0., [], []
     for n, sh in enumerate(story["shots"]):
         cur, last, lines = float(sh.get("lead", .2)), 0., []
@@ -155,7 +256,7 @@ def plan(story, style, out):
             env = np.array([np.sqrt(np.mean(pcm[i:i + hop] ** 2)) for i in range(0, max(1, len(pcm)), hop)])
             env = np.clip(env / (np.percentile(env, 95) + 1e-6), 0, 1)
             end = start + len(pcm) / SR
-            caps = captions(next(words), start + a, start + b, limit)
+            caps = captions(next(words), pcm, start, a, b, limit)
             if caps: caps[-1]["end"] = round(end, 3)
             track.append((start, pcm))
             lines.append({**l, "text": l["text"].replace("|", ""), "who": l.get("who") or None, "start": round(start, 3), "end": round(end, 3), "captions": caps, "wav": Path(wav).name, "env": [round(float(x), 2) for x in env]})

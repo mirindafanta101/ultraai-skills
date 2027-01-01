@@ -138,12 +138,31 @@ function drawBadge(g, b, s, V, T) {
   if (col === GOLD) for (const [dx, dy, r, o] of [[-w / 2 - size * .3, -h * .1, .32, 0], [-w / 2 - size * .02, h * .6, .17, 2], [w / 2 + size * .1, -h * .55, .22, 4]]) star(g, dx, dy, size * r * (.75 + .25 * Math.sin(T * 7 + o)), '#FFD95A')
   g.restore()
 }
+// rows of a caption: as few as fit, about equally long, ended where a phrase ends ("gap" from build.py: 0 space ... 3 inside a phrase). A word is never cut, and the first word after a space is not left alone at the end of a row.
+function captionRows(words, max, width) {
+  const N = words.length, n = Clip.rows(words, max, width).length, wide = (a, b) => width(words.slice(a, b).map(w => w.text).join('').trim()), ideal = wide(0, N) / n
+  let best = [[0, []]]
+  for (let r = 1; r <= n; r++) {
+    const next = []
+    for (let b = r; b <= N; b++) for (let a = r - 1; a < b; a++) if (best[a]) {
+      const w = wide(a, b), c = best[a][0] + Math.max(0, w / max - 1) * 50 + ((w - ideal) / max) ** 2 + (b < N ? [0, .05, .15, .5][words[b - 1].gap ?? 2] + (b - a > 1 && words[b - 2].gap === 0 ? .25 : 0) : 0)
+      if (!next[b] || c < next[b][0]) next[b] = [c, [...best[a][1], words.slice(a, b)]]
+    }
+    best = next
+  }
+  return best[N][1]
+}
+const SPOKEN = '#FFD84A' // the word being spoken; "highlight": false in story.json (or in the app's subtitle setting) keeps every word white
 function drawCaption(g, t) {
   const W = Clip.W, H = Clip.H, narrow = W <= H, cap = Clip.captionAt(t), o = Clip.sub({ size: narrow ? W * .056 : H * .05, y: H * (Clip.aspect === '9:16' ? .815 : .92) }, H); if (!cap || !o) return
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = `${o.size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'
-  const width = x => g.measureText(x).width, all = width(cap.text), max = W * (narrow ? .86 : .82), n = Math.ceil(all / max), text = r => r.map(w => w.text).join('').trim()
-  let rows = Clip.rows(cap.words, max, width); if (n > 1) for (let q = all / n; q < max; q += W * .02) { const r = Clip.rows(cap.words, q, width); if (r.length <= rows.length) { rows = r; break } }   // rows of about the same length
+  const width = x => g.measureText(x).width, rows = captionRows(cap.words, W * (narrow ? .86 : .82), width), text = r => r.map(w => w.text).join('').trim()
   const lh = o.size * 1.42, low = o.y > H * .7, top = low ? o.y - (rows.length - 1) * lh : o.y - (rows.length - 1) * lh / 2, y0 = top - lh * 1.6, y1 = low ? H : top + rows.length * lh + lh * .6
   const q = g.createLinearGradient(0, y0, 0, y1), m = low ? Clip.clamp((o.y - y0) / (y1 - y0)) : .5; q.addColorStop(0, '#050B1600'); q.addColorStop(m * .75, '#050B16B0'); q.addColorStop(low ? 1 : .7, low ? '#050B16D8' : '#050B16B0'); if (!low) q.addColorStop(1, '#050B1600'); g.fillStyle = q; g.fillRect(0, y0, W, y1 - y0)
-  rows.forEach((r, i) => { const y = top + i * lh; g.lineWidth = o.size * .17; g.strokeStyle = INK; g.strokeText(text(r), W / 2, y); g.fillStyle = '#fff'; g.fillText(text(r), W / 2, y) }); g.restore()
+  const off = Clip.tl.highlight === false || Clip.tl.app?.subtitles?.highlight === false, now = off ? null : cap.words.findLast(w => t >= w.t0 - 1e-3 && t < w.t1 + .15)
+  rows.forEach((r, i) => {
+    const y = top + i * lh, all = text(r), k = r.indexOf(now); g.textAlign = 'center'; g.lineWidth = o.size * .17; g.strokeStyle = INK; g.strokeText(all, W / 2, y); g.fillStyle = '#fff'; if (k < 0) return g.fillText(all, W / 2, y)
+    const before = r.slice(0, k).map(w => w.text).join('').trimStart(), word = now.text.trim(), x = W / 2 - width(all) / 2; g.textAlign = 'left'
+    g.fillText(before, x, y); g.fillText(all.slice(before.length + word.length), x + width(before + word), y); g.fillStyle = SPOKEN; g.fillText(word, x + width(before), y)
+  }); g.restore()
 }

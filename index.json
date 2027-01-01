@@ -49,7 +49,7 @@
   },
   {
    "id": "dark-room-cartoon-story",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "nameTh": "การ์ตูนเล่าเรื่องห้องมืด",
    "nameEn": "Dark Room Cartoon Story",
    "descTh": "การ์ตูน 2D ตัวละครขยับได้ เล่าเรื่องวุ่น ๆ ในชีวิตประจำวันแบบลุ้นปนขำ ห้องโทนเข้ม แสงไฟเฉพาะจุด ตัวเอกสีอุ่นเด่นออกมา ตัดภาพไวตามคำพูด",
@@ -65,8 +65,15 @@
     "mp4": "demo.mp4",
     "thumb": "thumb.jpg"
    },
-   "publishedAt": "2026-12-27T08:09:09.830Z",
-   "history": []
+   "publishedAt": "2027-01-01T14:41:29.562Z",
+   "history": [
+    {
+     "version": "1.0.0",
+     "commit": "756e3d6829d93d004158b16a19f39bbe07130fb3",
+     "tag": "dark-room-cartoon-story-v1.0.0",
+     "at": "2026-12-27T08:09:09.830Z"
+    }
+   ]
   },
   {
    "id": "folk-ghost-tale",
